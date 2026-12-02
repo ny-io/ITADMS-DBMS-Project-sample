@@ -1,0 +1,1 @@
+# ITADMS Proguard Rules

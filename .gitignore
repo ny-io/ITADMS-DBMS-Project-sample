@@ -1,0 +1,40 @@
+# Secrets & Environment
+.env
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Frontend build & backups
+frontend/dist/
+frontend/dist-ssr/
+*.bak
+*.log
+npm-debug.log*
+
+# Desktop Electron builds
+windows/dist-electron/
+mac/dist-electron/
+
+# Android Studio / Gradle generated artifacts
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+android/local.properties
+android/captures/
+*.apk
+*.aab
+*.iml
+
+# OS & Editor clutter
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/

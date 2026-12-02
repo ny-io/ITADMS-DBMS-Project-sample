@@ -1,0 +1,34 @@
+{
+  "name": "itadms-windows",
+  "version": "1.0.0",
+  "description": "ITADMS Desktop Application for Windows",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:web": "cd ../frontend && npm run build",
+    "dist:win": "npm run build:web && electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.itadms.windows",
+    "productName": "ITADMS Travel DB",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "main.js",
+      "package.json",
+      {
+        "from": "../frontend/dist",
+        "to": "app",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": ["nsis", "portable"]
+    }
+  }
+}

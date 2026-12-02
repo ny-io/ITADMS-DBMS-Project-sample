@@ -1,0 +1,17 @@
+{
+  "name": "ITADMS — Travel & Accommodation DB",
+  "short_name": "ITADMS",
+  "description": "Integrated Travel & Accommodation Database Management System across all 36 States & Union Territories of India.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f8fc",
+  "theme_color": "#10253f",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

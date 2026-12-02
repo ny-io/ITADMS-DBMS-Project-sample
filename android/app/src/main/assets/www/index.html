@@ -1,0 +1,4664 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#10253f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ITADMS" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <title>ITADMS — Integrated Travel & Accommodation Database Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>:root{--ink:#17253a;--navy:#10253f;--navy2:#183554;--muted:#7b8797;--line:#e8edf3;--paper:#f5f8fc;--white:#fff;--sky:#e9f3fb;--blue:#4383b2;--orange:#ef8a50;--orange-soft:#fff0e8;--green:#43866c;--green-soft:#e8f4ee;--purple:#7663aa;--shadow:0 10px 30px #19304c0f;--shadow-lg:0 18px 45px #10253f1f;--font:"DM Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;--display:"Manrope", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;--mono:"JetBrains Mono", "SF Mono", Menlo, Consolas, "Roboto Mono", monospace}*{box-sizing:border-box}html{scroll-behavior:smooth}body{background:var(--paper);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;margin:0;font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}.app-shell{min-height:100vh}.sidebar{z-index:20;background:#fff;border-right:1px solid #edf0f4;flex-direction:column;width:250px;padding:24px 16px 18px;display:flex;position:fixed;inset:0 auto 0 0}.brand{color:var(--navy);font:800 22px var(--display);letter-spacing:-1px;align-items:center;gap:10px;padding:0 12px 28px;text-decoration:none;display:flex}.brand-mark{color:#fff;background:var(--navy);width:32px;height:32px;font:800 20px var(--display);letter-spacing:-1px;border-radius:10px 10px 10px 3px;place-items:center;display:grid}.brand-sub{color:#8fa0b5;letter-spacing:1px;margin-top:2px;font-size:9px;font-weight:700}.side-label{letter-spacing:1.2px;color:#a0a9b7;margin-bottom:9px;padding:0 12px;font-size:10px;font-weight:700}.side-nav{gap:4px;display:grid}.nav-item{color:#687588;text-align:left;background:0 0;border:0;border-radius:9px;align-items:center;gap:12px;width:100%;padding:10px 12px;font-size:13px;font-weight:500;transition:all .2s;display:flex}.nav-item:hover{color:var(--navy);background:#f6f8fb}.nav-item.active{color:var(--navy);background:#edf4fa;font-weight:700}.nav-icon{flex:none;justify-content:center;align-items:center;width:18px;height:18px;display:flex}.nav-icon svg{width:18px;height:18px;display:block}.nav-tag{letter-spacing:.6px;color:#e0844c;background:#fff0e8;border-radius:5px;margin-left:auto;padding:3px 6px;font-size:8px;font-weight:800}.nav-tag.live{color:#2e8b57;background:#e8f4ee}.nav-count{color:#8b95a5;background:#f1f4f7;border-radius:10px;margin-left:auto;padding:3px 8px;font-size:11px}.explore-label{margin-top:24px}.sidebar-bottom{margin-top:auto}.help-card{background:#f4f8fb;border:1px solid #edf1f5;border-radius:12px;align-items:flex-start;gap:9px;margin:0 3px 12px;padding:12px 11px;display:flex}.help-icon{color:#345f80;background:#e3edf5;border-radius:8px;flex:none;place-items:center;width:28px;height:28px;display:grid}.help-icon svg{width:15px;height:15px}.help-card b{font-size:11px}.help-card p{color:#8590a0;margin:3px 0 0;font-size:10px;line-height:1.4}.help-arrow{color:#9da8b7;background:0 0;border:0;margin-left:auto;font-size:14px}.profile-card{text-align:left;background:#fff;border:0;border-top:1px solid #edf0f4;align-items:center;gap:10px;width:100%;padding:14px 8px 0;display:flex}.avatar{color:#fff;background:linear-gradient(135deg,#10253f,#3b7ca5);border-radius:50%;flex:none;place-items:center;width:32px;height:32px;font-size:11px;font-weight:700;display:grid}.profile-copy{gap:2px;display:grid}.profile-copy b{color:var(--navy);font-size:11px}.profile-copy small{color:#929cac;font-size:10px}.profile-more{letter-spacing:2px;color:#aab2bd;margin-left:auto;font-size:11px}.main-column{min-height:100vh;margin-left:250px}.topbar{z-index:15;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);background:#ffffffe6;border-bottom:1px solid #edf0f4;justify-content:space-between;align-items:center;height:68px;padding:0 36px;display:flex;position:sticky;top:0}.breadcrumbs{color:#a0a9b7;align-items:center;gap:8px;font-size:12px;display:flex}.breadcrumbs b{color:#34435a;font-weight:700}.crumb-slash{color:#cbd1d9}.top-actions{align-items:center;gap:14px;display:flex}.live-db-pill{color:#1a6540;letter-spacing:.3px;background:#ecf8f1;border:1px solid #bce6ce;border-radius:20px;align-items:center;gap:8px;padding:6px 14px;font-size:11px;font-weight:700;transition:all .2s;display:inline-flex;box-shadow:0 2px 8px #20805014}.live-db-pill.error{color:#c53030;background:#fff1f0;border-color:#fcc}.status-dot{background:#28a745;border-radius:50%;width:8px;height:8px;animation:2s infinite pulse-green;box-shadow:0 0 0 3px #28a74540}.live-db-pill.error .status-dot{background:#e53e3e;animation:none;box-shadow:0 0 0 3px #e53e3e40}@keyframes pulse-green{0%{transform:scale(.95);box-shadow:0 0 #28a745b3}70%{transform:scale(1);box-shadow:0 0 0 5px #28a74500}to{transform:scale(.95);box-shadow:0 0 #28a74500}}.icon-button{border:1px solid var(--line);color:#647286;background:#fff;border-radius:10px;place-items:center;width:36px;height:36px;transition:all .2s;display:grid;position:relative}.icon-button:hover{color:var(--navy);border-color:#b4c7d6;transform:translateY(-1px)}.icon-button svg{width:16px;height:16px}.mobile-menu{display:none}.main-content{max-width:1440px;margin:auto;padding:28px 36px 45px}.page{animation:.3s fadeUp;display:none}.page.active{display:block}@keyframes fadeUp{0%{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}.discover-hero{color:#fff;background:#10253f;border-radius:18px;height:310px;position:relative;overflow:hidden}.hero-image{object-fit:cover;object-position:center 45%;width:100%;height:100%;position:absolute;inset:0}.hero-shade{background:linear-gradient(90deg,#0a192ae0,#0a192a6b 55%,#0a192a1a),linear-gradient(#0000 60%,#0b19294d);position:absolute;inset:0}.hero-copy{max-width:600px;position:absolute;top:50%;left:5%;transform:translateY(-50%)}.hero-kicker{letter-spacing:1.5px;color:#f3d3bc;align-items:center;gap:7px;margin-bottom:12px;font-size:9px;font-weight:700;display:flex}.hero-copy h1{font:700 38px/1.15 var(--display);letter-spacing:-1.5px;margin:0 0 10px}.hero-copy h1 em{color:#ffd3b5;font-style:normal}.hero-copy p{color:#ffffffd9;margin:0 0 20px;font-size:13px;line-height:1.5}.hero-cta{color:var(--navy);background:#fff;border:0;border-radius:9px;align-items:center;gap:12px;padding:11px 18px;font-size:11px;font-weight:700;transition:all .2s;display:inline-flex;box-shadow:0 6px 20px #081c344d}.hero-cta:hover{background:#fdfdfd;transform:translateY(-2px)}.hero-caption{color:#fff;opacity:.9;align-items:center;gap:8px;font-size:10px;display:flex;position:absolute;bottom:18px;left:25px}.hero-count{font:700 11px var(--display);opacity:.9;position:absolute;bottom:18px;right:25px}.search-panel{z-index:2;background:#fff;border:1px solid #edf1f5;border-radius:14px;align-items:center;gap:16px;margin:-28px 4% 0;padding:12px 16px 12px 22px;display:flex;position:relative;box-shadow:0 14px 35px #18355414}.search-field{flex:1;min-width:0}.search-field label,.form-control>span{letter-spacing:1px;color:#99a3b1;text-transform:uppercase;margin-bottom:6px;font-size:8px;font-weight:700;display:block}.input-with-icon{color:#7f8fa0;align-items:center;gap:8px;display:flex}.input-with-icon svg{flex:none;width:15px;height:15px}.input-with-icon input,.input-with-icon select{color:#28374b;background:0 0;border:0;outline:none;width:100%;padding:0;font-size:12px;font-weight:600}.search-divider{background:#edf0f4;width:1px;height:32px}.search-submit{background:var(--navy);color:#fff;border:0;border-radius:10px;flex:none;place-items:center;width:42px;height:42px;transition:all .2s;display:grid}.search-submit:hover{background:#264e72;transform:scale(1.04)}.search-submit svg{width:17px;height:17px}.section-heading{justify-content:space-between;align-items:flex-end;display:flex}.discover-heading{margin:34px 0 18px}.eyebrow{color:#9ba6b5;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:5px;font-size:9px;font-weight:700;display:block}.section-heading h2,.page-intro h1{font:700 22px var(--display);letter-spacing:-.6px;color:var(--navy);margin:0}.destination-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;display:grid}.destination-card{color:#fff;cursor:pointer;background:#d5dce1;border-radius:14px;height:210px;transition:all .25s;position:relative;overflow:hidden;box-shadow:0 4px 16px #142c4514}.destination-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px #142c4529}.destination-card>img{object-fit:cover;width:100%;height:100%;transition:transform .5s}.destination-card:hover>img{transform:scale(1.07)}.destination-overlay{background:linear-gradient(#0000 20%,#0c192a4d 50%,#0c192ad9 100%);position:absolute;inset:0}.destination-copy{position:absolute;bottom:14px;left:14px;right:14px}.destination-copy small{letter-spacing:.8px;opacity:.85;text-transform:uppercase;margin-bottom:4px;font-size:8px;display:block}.destination-copy strong{font:700 17px var(--display);letter-spacing:-.3px}.destination-copy span{float:right;color:#ffe0c8;margin-top:4px;font-size:11px;font-weight:700}.destination-type-badge{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#34485e;letter-spacing:.4px;text-transform:uppercase;background:#ffffffe0;border-radius:6px;padding:4px 7px;font-size:8px;font-weight:700;position:absolute;top:12px;left:12px}.save-place{color:#526176;background:#ffffffeb;border:0;border-radius:50%;place-items:center;width:30px;height:30px;transition:all .2s;display:grid;position:absolute;top:11px;right:11px}.save-place:hover{color:#e67852;transform:scale(1.1)}.save-place.saved{color:#e67852}.save-place svg{width:14px;height:14px}.primary-button{background:var(--navy);color:#fff;border:0;border-radius:9px;align-items:center;gap:8px;padding:11px 17px;font-size:11px;font-weight:700;transition:all .2s;display:inline-flex;box-shadow:0 4px 14px #17324d29}.primary-button:hover{background:#244b6b;transform:translateY(-1px)}.primary-button.secondary{color:#2c4e6b;box-shadow:none;background:#eef4f8}.primary-button.secondary:hover{background:#e0ecf4}.primary-button svg{width:15px;height:15px}.outline-button{color:#4d718c;background:#fff;border:1px solid #dce6ed;border-radius:7px;padding:7px 11px;font-size:9px;font-weight:700;transition:all .2s}.outline-button:hover{color:var(--navy);background:#f7fafc;border-color:#a4c0d4}.panel{background:#fff;border:1px solid #eaf0f4;border-radius:14px;padding:20px;box-shadow:0 4px 16px #142c4506}.panel-head{justify-content:space-between;align-items:center;margin-bottom:16px;display:flex}.panel-head h2{font:700 16px var(--display);color:var(--navy);margin:0}.stats-grid{grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;display:grid}.metric-card{background:#fff;border:1px solid #eaf0f4;border-radius:13px;padding:16px 18px 14px}.metric-top{color:#7d8999;justify-content:space-between;align-items:center;font-size:10px;display:flex}.metric-icon{border-radius:9px;place-items:center;width:30px;height:30px;display:grid}.metric-icon svg{width:15px;height:15px}.metric-icon.violet{color:#7663aa;background:#f0edfa}.metric-icon.peach{color:#db8154;background:#fff0e8}.metric-icon.blue{color:#4c87b2;background:#e8f3fa}.metric-icon.green{color:#43866c;background:#e9f4ed}.metric-card>strong{color:var(--navy);font:700 24px var(--display);letter-spacing:-.7px;margin:12px 0 6px;display:block}.metric-foot{color:#9aa4b0;align-items:center;gap:6px;font-size:9px;display:flex}.planner-layout{grid-template-columns:1.35fr .85fr;align-items:start;gap:18px;display:grid}.form-grid{grid-template-columns:1fr 1fr;gap:15px 14px;display:grid}.span-2{grid-column:span 2}.control-with-icon{color:#7b8e9f;background:#fff;border:1px solid #e4ecf2;border-radius:9px;align-items:center;gap:10px;height:42px;padding:0 12px;display:flex}.control-with-icon svg{flex:none;width:16px;height:16px}.control-with-icon input,.control-with-icon select{color:#3b4e64;background:0 0;border:0;outline:0;width:100%;font-size:11px;font-weight:600}.budget-input-wrap{margin-top:14px;display:block}.budget-input{background:#fff;border:1px solid #e4ecf2;border-radius:9px;align-items:center;gap:8px;padding:10px 14px;display:flex}.budget-input>span{font:700 18px var(--display);color:#4f718b}.budget-input input{width:100%;color:var(--navy);font:700 20px var(--display);border:0;outline:0}.budget-input small{color:#9ca6b2;font-size:9px}.style-chips{flex-wrap:wrap;gap:8px;margin-top:8px;display:flex}.style-chip{color:#6f7d8f;background:#fff;border:1px solid #e7edf2;border-radius:8px;align-items:center;gap:6px;padding:7px 11px;font-size:10px;font-weight:600;transition:all .2s;display:flex}.style-chip.selected,.style-chip:hover{color:#2b577a;background:#eff6fa;border-color:#a8c1d3}.property-list{gap:12px;display:grid}.property-card{background:#fff;border:1px solid #eaf0f4;border-radius:12px;grid-template-columns:145px 1fr auto;align-items:center;gap:14px;padding:10px;transition:all .2s;display:grid}.property-card:hover{box-shadow:var(--shadow);transform:translateY(-1px)}.property-photo{border-radius:8px;width:145px;height:105px;position:relative;overflow:hidden}.property-photo img{object-fit:cover;width:100%;height:100%}.property-type{color:#495d71;text-transform:uppercase;background:#ffffffe6;border-radius:4px;padding:3px 6px;font-size:7px;font-weight:700;position:absolute;bottom:6px;left:6px}.property-info h3{font:700 14px var(--display);color:#2b4058;margin:4px 0}.property-location{color:#8996a5;align-items:center;gap:4px;font-size:9px;display:flex}.property-amenities{color:#8492a0;gap:8px;margin-top:8px;font-size:8px;display:flex}.property-price{text-align:right;flex-direction:column;align-items:flex-end;padding-right:6px;display:flex}.rating{color:#497d5d;background:#edf6f0;border-radius:5px;padding:3px 6px;font-size:8px;font-weight:700}.property-price strong{font:700 15px var(--display);color:#273e57;margin-top:10px}.property-price small{color:#9aa5b0;font-size:8px}.transport-list{gap:10px;margin-top:12px;display:grid}.transport-card{background:#fff;border:1px solid #e9eff3;border-radius:11px;grid-template-columns:140px 1fr 110px 100px;align-items:center;gap:14px;padding:14px 18px;transition:all .2s;display:grid}.transport-card:hover{box-shadow:var(--shadow)}.transport-brand{align-items:center;gap:10px;display:flex}.transport-mode-icon{color:#4b7898;background:#edf4f8;border-radius:10px;place-items:center;width:34px;height:34px;display:grid}.transport-mode-icon svg{width:17px;height:17px}.transport-route{align-items:center;gap:12px;display:flex}.route-line{text-align:center;border-top:1px dashed #cbd8e1;flex:1;position:relative}.route-line small{color:#9aa6b2;background:#fff;padding:0 6px;font-size:8px;position:relative;top:-12px}.trip-list{gap:12px;margin-top:12px;display:grid}.trip-card{background:#fff;border:1px solid #e9eff3;border-radius:13px;grid-template-columns:170px 1fr auto;align-items:center;gap:16px;padding:12px;transition:all .2s;display:grid}.trip-card:hover{box-shadow:var(--shadow)}.trip-card-photo{border-radius:9px;height:125px;position:relative;overflow:hidden}.trip-card-photo img{object-fit:cover;width:100%;height:100%}.trip-card-kicker{letter-spacing:.8px;color:#9ca7b3;text-transform:uppercase;font-size:8px;font-weight:700}.trip-card-body h3{font:700 17px var(--display);color:#2b4057;margin:4px 0 6px}.trip-card-body>p{color:#8e99a7;margin:0 0 10px;font-size:9px}.trip-meta{flex-wrap:wrap;gap:14px;display:flex}.trip-meta span{color:#78889a;align-items:center;gap:5px;font-size:9px;display:flex}.trip-meta svg{color:#90a4b4;width:13px;height:13px}.trip-card-side{justify-items:end;gap:10px;min-width:140px;padding-right:8px;display:grid}.trip-card-side b{font:700 16px var(--display);color:#344d65}.status-pill{text-transform:uppercase;border-radius:12px;padding:3px 8px;font-size:8px;font-weight:700}.status-pill.planned{color:#d06d3b;background:#fff0e8}.status-pill.confirmed{color:#38845e;background:#e8f4ed}.status-pill.completed{color:#436e8e;background:#edf4f8}.sql-studio{color:#f5f8fc;background:#0d1e34;border-radius:16px;margin-top:10px;padding:24px;box-shadow:0 18px 45px #0d1e3433}.sql-studio-head{border-bottom:1px solid #ffffff14;justify-content:space-between;align-items:flex-start;gap:18px;padding-bottom:18px;display:flex}.sql-studio-head h2{font:700 24px var(--display);color:#fff;letter-spacing:-.5px;margin:4px 0 0}.sql-studio-head p{color:#9eb2c5;margin:6px 0 0;font-size:11px}.db-connected-tag{color:#a3e6c0;white-space:nowrap;background:#2cb67426;border:1px solid #2cb67466;border-radius:20px;align-items:center;gap:8px;padding:6px 14px;font-size:9px;font-weight:700;display:inline-flex}.studio-tabs{border-bottom:1px solid #ffffff14;gap:12px;margin:20px 0 16px;padding-bottom:12px;display:flex}.studio-tab-btn{color:#cbd8e4;background:0 0;border:1px solid #ffffff24;border-radius:8px;padding:8px 15px;font-size:11px;font-weight:600;transition:all .2s}.studio-tab-btn:hover{color:#fff;background:#ffffff14}.studio-tab-btn.active{color:#123;background:#e79a65;border-color:#e79a65;font-weight:700}.sql-console-grid{grid-template-columns:1fr 1fr;align-items:stretch;gap:14px;display:grid}.sql-editor-panel,.sql-output-panel{background:#091728;border:1px solid #ffffff1a;border-radius:12px;flex-direction:column;display:flex;overflow:hidden}.sql-toolbar,.sql-output-head{color:#9cb0c3;letter-spacing:.8px;border-bottom:1px solid #ffffff14;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font-size:9px;font-weight:700;display:flex}.sql-examples{flex-wrap:wrap;gap:6px;display:flex}.sql-chip-btn{color:#c7d5e2;background:#ffffff0a;border:1px solid #ffffff26;border-radius:5px;padding:4px 8px;font-size:9px;transition:all .2s}.sql-chip-btn:hover{color:#fff;background:#ffffff24}.sql-editor-panel textarea{resize:vertical;color:#8ce4b0;width:100%;min-height:160px;font-family:var(--mono);background:#091728;border:0;outline:0;padding:14px 16px;font-size:12px;line-height:1.6;display:block}.sql-editor-actions{color:#8da2b5;border-top:1px solid #ffffff14;justify-content:space-between;align-items:center;padding:10px 14px;font-size:9px;display:flex}.sql-run-btn{color:#0c1c2e;background:#e79a65;border:0;border-radius:8px;align-items:center;gap:8px;padding:8px 16px;font-size:11px;font-weight:700;transition:all .2s;display:inline-flex}.sql-run-btn:hover{background:#f5af7e;transform:translateY(-1px)}.sql-status{color:#93d9af;border-bottom:1px solid #ffffff0f;padding:10px 14px;font-size:10px}.sql-status.error{color:#ff9e94}.sql-results-wrap{flex:1;max-height:320px;padding:0 12px 12px;overflow:auto}.sql-table{border-collapse:collapse;text-align:left;width:100%;margin-top:8px;font-size:10px}.sql-table th{color:#e5a472;white-space:nowrap;background:#11253d;border-bottom:1px solid #ffffff1f;padding:8px 10px;font-weight:700;position:sticky;top:0}.sql-table td{color:#d1dde8;white-space:nowrap;border-bottom:1px solid #ffffff0f;padding:7px 10px}.sql-table tr:hover td{background:#ffffff0a}.table-browser-toolbar{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:14px;display:flex}.table-select-wrap{align-items:center;gap:10px;display:flex}.table-select-wrap label{color:#a4b9cc;font-size:11px;font-weight:600}.table-select{color:#fff;background:#091728;border:1px solid #ffffff2e;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700}.crud-btn-group{gap:8px;display:flex}.crud-add-btn{color:#fff;background:#2cb674;border:0;border-radius:8px;align-items:center;gap:6px;padding:8px 14px;font-size:11px;font-weight:700;transition:all .2s;display:inline-flex}.crud-add-btn:hover{background:#34cf85;transform:translateY(-1px)}.crud-refresh-btn{color:#cbd8e5;background:#ffffff0f;border:1px solid #ffffff29;border-radius:8px;padding:8px 12px;font-size:11px;transition:all .2s}.crud-refresh-btn:hover{color:#fff;background:#ffffff1f}.browser-table-wrap{background:#091728;border:1px solid #ffffff1a;border-radius:10px;max-height:480px;overflow:auto}.row-actions{gap:6px;display:inline-flex}.row-action-btn{color:#c0d1e0;background:0 0;border:1px solid #ffffff29;border-radius:4px;padding:3px 7px;font-size:9px;font-weight:600;transition:all .15s}.row-action-btn.edit:hover{color:#fff;background:#3b82f6;border-color:#3b82f6}.row-action-btn.del:hover{color:#fff;background:#ef4444;border-color:#ef4444}.overlay{z-index:60;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);background:#10253fa6;place-items:center;padding:20px;display:grid;position:fixed;inset:0}.overlay[hidden]{display:none}.modal{background:#fff;border-radius:16px;width:min(560px,100%);max-height:90vh;padding:26px 28px;animation:.25s fadeUp;position:relative;overflow-y:auto;box-shadow:0 25px 65px #10253f59}.modal-close{color:#65768a;background:#f3f6f8;border:0;border-radius:50%;place-items:center;width:32px;height:32px;font-size:18px;display:grid;position:absolute;top:16px;right:16px}.modal-close:hover{color:var(--navy);background:#e8ecf0}.modal h2{font:700 22px var(--display);color:var(--navy);margin:0 30px 6px 0}.modal p{color:#8693a2;margin:0 0 16px;font-size:12px;line-height:1.5}.dynamic-form{gap:12px;margin-top:14px;display:grid}.dynamic-form label{color:#52677c;gap:5px;font-size:10px;font-weight:700;display:grid}.dynamic-form input,.dynamic-form select,.dynamic-form textarea{color:#2b3e54;border:1px solid #dce6ed;border-radius:8px;outline:0;padding:9px 12px;font-size:12px}.dynamic-form input:focus,.dynamic-form select:focus{border-color:#6da2cb;box-shadow:0 0 0 3px #4383b21f}.toast{z-index:100;color:#fff;opacity:0;pointer-events:none;background:#10253f;border-radius:10px;align-items:center;gap:10px;padding:12px 20px;font-size:11px;font-weight:600;transition:all .25s;display:flex;position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);box-shadow:0 8px 24px #10253f59}.toast.show{opacity:1;transform:translate(-50%)}@media (width<=1024px){.destination-grid{grid-template-columns:repeat(2,1fr)}.sql-console-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,1fr)}.planner-layout{grid-template-columns:1fr}}.sidebar-backdrop{z-index:19;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);background:#10253f73;display:none;position:fixed;inset:0}.sidebar-backdrop.open{display:block}@media (width<=768px){body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}.sidebar{z-index:30;border:0;width:0;padding:0;transition:width .24s;overflow:hidden}.sidebar.open{width:260px;padding:20px 14px;overflow-y:auto;box-shadow:0 18px 40px #10253f47}.main-column{margin-left:0}.mobile-menu{background:0 0;border:0;place-items:center;min-width:40px;min-height:40px;padding:8px;display:grid}.mobile-menu svg{width:22px;height:22px}.topbar{gap:8px;padding:0 12px}.breadcrumbs{font-size:12px}.live-db-pill span:last-child{text-overflow:ellipsis;white-space:nowrap;max-width:155px;overflow:hidden}.main-content{padding:14px 12px calc(32px + env(safe-area-inset-bottom))}.discover-hero{border-radius:14px;min-height:280px}.hero-copy{padding:22px 18px 44px}.hero-copy h1{font-size:24px}.hero-caption,.hero-count{display:none}.search-panel{flex-direction:column;align-items:stretch;gap:10px;margin:-18px 8px 0;padding:12px}.search-divider{display:none}.search-submit{width:100%;height:44px}.destination-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.destination-card{height:185px}.filter-bar-container{gap:10px;padding:12px}.state-dropdown-filter{width:100%;min-width:0;min-height:42px}.region-pill{padding:7px 12px}.form-grid{grid-template-columns:1fr}.form-control.span-2{grid-column:auto}.property-card{grid-template-columns:1fr}.property-photo{width:100%;height:165px}.property-price{border-top:1px solid #edf2f7;flex-direction:row;justify-content:space-between;align-items:center;width:100%;padding-top:8px;padding-right:0}.property-price strong{margin-top:0}.transport-card{grid-template-columns:1fr;gap:10px;padding:14px}.transport-card>div:nth-child(3){text-align:left!important}.trip-card{grid-template-columns:1fr}.trip-card-photo{width:100%;height:150px}.trip-card-side{border-top:1px solid #edf2f7;flex-direction:row;justify-content:space-between;align-items:center;padding-top:10px}.stats-grid,.refund-tier-grid{grid-template-columns:1fr}.sql-studio{padding:14px}.sql-studio-head{flex-direction:column;align-items:flex-start;gap:10px}.table-browser-toolbar{flex-direction:column;align-items:stretch;gap:10px}.modal{padding:18px 16px}}@media (width<=480px){.destination-grid{grid-template-columns:1fr}.section-heading{flex-direction:column;align-items:flex-start;gap:10px}}.filter-bar-container{background:#fff;border:1px solid #e2e8f0;border-radius:14px;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 22px;padding:14px 18px;display:flex;box-shadow:0 2px 8px #0f172a0a}.filter-group-left{flex-wrap:wrap;align-items:center;gap:10px;display:flex}.state-dropdown-filter{color:#1e293b;cursor:pointer;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;outline:none;min-width:220px;padding:8px 14px;font-size:13px;font-weight:600;transition:all .15s}.state-dropdown-filter:focus{border-color:#2563eb;box-shadow:0 0 0 2px #2563eb33}.region-filter-pills{flex-wrap:wrap;gap:6px;display:flex}.region-pill{color:#64748b;cursor:pointer;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:6px 14px;font-size:11px;font-weight:600;transition:all .15s}.region-pill:hover{color:#0f172a;background:#f1f5f9}.region-pill.active{color:#fff;background:#1e293b;border-color:#1e293b}.results-count-badge{color:#475569;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:600}.customer-switcher-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;max-height:420px;margin-top:14px;padding-right:4px;display:grid;overflow-y:auto}.customer-card-select{cursor:pointer;text-align:left;background:#fff;border:1px solid #e2e8f0;border-radius:12px;align-items:center;gap:12px;width:100%;padding:12px 14px;transition:all .2s;display:flex}.customer-card-select:hover{background:#f8fafc;border-color:#3b82f6;transform:translateY(-1px)}.customer-card-select.active{background:#eff6ff;border-color:#2563eb;box-shadow:0 0 0 1px #2563eb}.customer-avatar-badge{color:#fff;background:#1e293b;border-radius:50%;flex-shrink:0;justify-content:center;align-items:center;width:42px;height:42px;font-size:14px;font-weight:700;display:flex}.customer-info-meta{flex:1;min-width:0}.customer-info-meta strong{color:#0f172a;white-space:nowrap;text-overflow:ellipsis;font-size:13px;display:block;overflow:hidden}.customer-info-meta small{color:#64748b;font-size:11px;display:block}.customer-info-meta span{color:#334155;background:#e2e8f0;border-radius:4px;margin-top:4px;padding:2px 6px;font-size:10px;display:inline-block}.refund-policy-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;margin:14px 0;padding:16px}.refund-tier-grid{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;display:grid}.refund-tier{text-align:center;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 8px;font-size:11px}.refund-tier.highlight{background:#ecfdf5;border-color:#10b981;font-weight:700}.refund-tier-percent{color:#0f172a;font-size:16px;font-weight:800;display:block}.room-badge{color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;align-items:center;gap:6px;margin-top:8px;padding:5px 12px;font-size:11px;font-weight:600;display:inline-flex}.ferry-badge{color:#0369a1;background:#e0f2fe;border:1px solid #bae6fd;border-radius:6px;align-items:center;gap:4px;padding:3px 8px;font-size:10px;font-weight:700;display:inline-flex}</style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#discover" data-page="discover" aria-label="ITADMS Home">
+        <span class="brand-mark">IT</span>
+        <div>
+          <div>ITADMS</div>
+          <div class="brand-sub">TRAVEL &amp; DB SYSTEM</div>
+        </div>
+      </a>
+
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="discover">
+          <span class="nav-icon" data-icon="compass"></span>
+          <span>Discover</span>
+        </button>
+        <button class="nav-item" data-page="dashboard">
+          <span class="nav-icon" data-icon="grid"></span>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-page="planner">
+          <span class="nav-icon" data-icon="plus"></span>
+          <span>Plan a trip</span>
+          <span class="nav-tag">NEW</span>
+        </button>
+        <button class="nav-item" data-page="trips">
+          <span class="nav-icon" data-icon="briefcase"></span>
+          <span>My trips</span>
+          <span class="nav-count" id="tripNavCount">0</span>
+        </button>
+        <button class="nav-item" data-page="stays">
+          <span class="nav-icon" data-icon="bed"></span>
+          <span>Stays &amp; Transport</span>
+        </button>
+      </nav>
+
+      <div class="side-label explore-label">DATABASE &amp; ENGINE</div>
+      <nav class="side-nav" aria-label="Database navigation">
+        <button class="nav-item" data-page="database">
+          <span class="nav-icon" data-icon="sliders"></span>
+          <span>SQL Studio &amp; DB</span>
+          <span class="nav-tag live">MYSQL</span>
+        </button>
+      </nav>
+
+      <div class="side-label explore-label">EXPLORE</div>
+      <button class="nav-item" data-page="recommendations">
+        <span class="nav-icon" data-icon="sparkles"></span>
+        <span>For you</span>
+      </button>
+      <button class="nav-item" data-page="saved">
+        <span class="nav-icon" data-icon="heart"></span>
+        <span>Saved places</span>
+        <span class="nav-count" id="savedNavCount">0</span>
+      </button>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon"><span data-icon="headphones"></span></div>
+          <div>
+            <b>Need help?</b>
+            <p>MySQL schema, queries &amp; routes are active.</p>
+          </div>
+        </div>
+        <button class="profile-card" id="profileButton">
+          <span class="avatar">AS</span>
+          <span class="profile-copy">
+            <b>Aarav Sharma</b>
+            <small>Customer #1 (Delhi)</small>
+          </span>
+          <span class="profile-more">•••</span>
+        </button>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Column -->
+    <div class="main-column">
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenuBtn" aria-label="Toggle menu">
+          <span data-icon="menu"></span>
+        </button>
+        <div class="breadcrumbs">
+          <span>ITADMS</span>
+          <span class="crumb-slash">/</span>
+          <b id="pageCrumb">Discover</b>
+        </div>
+        <div class="top-actions">
+          <div class="live-db-pill" id="liveDbStatus" style="background:#e8f4ee; color:#2d6a4f; border:1px solid #b7e4c7;">
+            <span class="status-dot" style="background:#2d6a4f;"></span>
+            <span id="dbStatusText">In-Memory 3NF DB (All 36 States &amp; UTs)</span>
+          </div>
+          <button class="icon-button" id="refreshAllBtn" title="Refresh live MySQL data">
+            <span data-icon="refresh"></span>
+          </button>
+          <button class="icon-button" id="notificationBtn" title="Notifications">
+            <span data-icon="bell"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Pages -->
+      <main class="main-content">
+        <!-- 1. DISCOVER PAGE -->
+        <section class="page active" id="page-discover" data-page-content="discover">
+          <div class="discover-hero">
+            <img class="hero-image" src="./assets/jaipur-city-DVDvzGNj.jpg" alt="Jaipur Pink City Palace" onerror="this.src='https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=80'" />
+            <div class="hero-shade"></div>
+            <div class="hero-copy">
+              <span class="hero-kicker"><span data-icon="sparkles"></span> INTEGRATED TRAVEL &amp; ACCOMMODATION DATABASE</span>
+              <h1>Plan with <em>precision</em>.<br />Travel with peace of mind.</h1>
+              <p>Explore curated Indian destinations backed by a relational 3NF MySQL database with verified transport fares and hotel tariffs.</p>
+              <button class="hero-cta" data-page="planner">
+                <span>Start planning a trip</span>
+                <span>→</span>
+              </button>
+            </div>
+            <div class="hero-caption">
+              <span>Hawa Mahal &amp; Heritage Haveli · Jaipur, Rajasthan</span>
+            </div>
+            <div class="hero-count" id="heroDestinationCount">
+              11 Destinations in MySQL
+            </div>
+          </div>
+
+          <div class="search-panel">
+            <div class="search-field">
+              <label>Where to go?</label>
+              <div class="input-with-icon">
+                <span data-icon="map-pin"></span>
+                <select id="quickCitySearch">
+                  <option value="">Select a destination...</option>
+                </select>
+              </div>
+            </div>
+            <div class="search-divider"></div>
+            <div class="search-field">
+              <label>Departing From</label>
+              <div class="input-with-icon">
+                <span data-icon="compass"></span>
+                <select id="quickFromCity">
+                  <option value="1">Delhi</option>
+                  <option value="2">Jaipur</option>
+                  <option value="3">Mumbai</option>
+                </select>
+              </div>
+            </div>
+            <div class="search-divider"></div>
+            <div class="search-field">
+              <label>Travelers</label>
+              <div class="input-with-icon">
+                <span data-icon="users"></span>
+                <input id="quickPax" type="number" min="1" max="20" value="2" />
+              </div>
+            </div>
+            <button class="search-submit" id="quickPlanBtn" title="Plan with selected options">
+              <span data-icon="search"></span>
+            </button>
+          </div>
+
+          <div class="section-heading discover-heading">
+            <div>
+              <span class="eyebrow">DESTINATIONS FROM MYSQL 3NF SCHEMA · ALL 36 STATES &amp; UNION TERRITORIES</span>
+              <h2>Featured Indian Destinations</h2>
+            </div>
+            <button class="outline-button" data-page="planner">Open Trip Builder →</button>
+          </div>
+
+          <!-- State & Region Filter Bar for All 36 States & UTs -->
+          <div class="filter-bar-container">
+            <div class="filter-group-left">
+              <label for="stateFilter" style="font-size:12px; font-weight:700; color:#334155;">Filter by State/UT:</label>
+              <select id="stateFilter" class="state-dropdown-filter">
+                <option value="ALL">All 36 States &amp; Union Territories</option>
+              </select>
+              <div class="region-filter-pills" id="regionPills">
+                <button class="region-pill active" data-region="ALL">All India</button>
+                <button class="region-pill" data-region="North">North</button>
+                <button class="region-pill" data-region="South">South</button>
+                <button class="region-pill" data-region="West">West</button>
+                <button class="region-pill" data-region="East">East</button>
+                <button class="region-pill" data-region="Central">Central</button>
+                <button class="region-pill" data-region="Northeast">Northeast</button>
+                <button class="region-pill" data-region="Islands">Islands &amp; UTs</button>
+              </div>
+            </div>
+            <div class="results-count-badge" id="destinationCountBadge">
+              Showing 65 destinations
+            </div>
+          </div>
+
+          <div class="destination-grid" id="destinationGrid">
+            <!-- Populated from MySQL City table -->
+          </div>
+        </section>
+
+        <!-- 2. DASHBOARD / OVERVIEW PAGE -->
+        <section class="page" id="page-dashboard" data-page-content="dashboard">
+          <div class="section-heading" style="margin-bottom:20px;">
+            <div>
+              <span class="eyebrow">LIVE DATABASE METRICS</span>
+              <h2>System &amp; Travel Overview</h2>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="metric-card">
+              <div class="metric-top">
+                <span>TOTAL TRIPS IN DB</span>
+                <div class="metric-icon blue"><span data-icon="briefcase"></span></div>
+              </div>
+              <strong id="statTripsCount">--</strong>
+              <div class="metric-foot">
+                <span id="statConfirmedTrips">--</span> confirmed
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-top">
+                <span>TOTAL SPEND / BUDGET</span>
+                <div class="metric-icon green"><span data-icon="wallet"></span></div>
+              </div>
+              <strong id="statTotalSpend">--</strong>
+              <div class="metric-foot">
+                Across all recorded itineraries
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-top">
+                <span>CONNECTED DESTINATIONS</span>
+                <div class="metric-icon peach"><span data-icon="map-pin"></span></div>
+              </div>
+              <strong id="statCitiesCount">--</strong>
+              <div class="metric-foot">
+                <span id="statAvgDaily">--</span> avg daily expense
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-top">
+                <span>HOTELS IN INVENTORY</span>
+                <div class="metric-icon violet"><span data-icon="bed"></span></div>
+              </div>
+              <strong id="statHotelsCount">--</strong>
+              <div class="metric-foot">
+                Verified accommodation tariffs
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Recent MySQL Trips</h2>
+              <button class="outline-button" data-page="trips">View all trips →</button>
+            </div>
+            <div id="dashboardRecentTrips" class="trip-list"></div>
+          </div>
+        </section>
+
+        <!-- 3. PLANNER PAGE -->
+        <section class="page" id="page-planner" data-page-content="planner">
+          <div class="section-heading" style="margin-bottom:22px;">
+            <div>
+              <span class="eyebrow">INTELLIGENT TRIP ESTIMATOR</span>
+              <h2>Plan a New Journey</h2>
+            </div>
+          </div>
+
+          <div class="planner-layout">
+            <div class="panel">
+              <div class="form-grid">
+                <div class="form-control">
+                  <span>From (Origin City)</span>
+                  <div class="control-with-icon">
+                    <span data-icon="map-pin"></span>
+                    <select id="planFromCity">
+                      <option value="1">Delhi (Delhi)</option>
+                      <option value="2">Jaipur (Rajasthan)</option>
+                      <option value="3">Mumbai (Maharashtra)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-control">
+                  <span>Filter by State/UT</span>
+                  <div class="control-with-icon">
+                    <span data-icon="map-pin"></span>
+                    <select id="plannerStateFilter">
+                      <option value="ALL">All States &amp; UTs</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-control">
+                  <span>To (Destination City)</span>
+                  <div class="control-with-icon">
+                    <span data-icon="compass"></span>
+                    <select id="planToCity">
+                      <!-- Populated dynamically -->
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-control">
+                  <span>Departure Date</span>
+                  <div class="control-with-icon">
+                    <span data-icon="calendar"></span>
+                    <input type="date" id="planStartDate" value="2026-12-05" />
+                  </div>
+                </div>
+
+                <div class="form-control">
+                  <span>Return Date</span>
+                  <div class="control-with-icon">
+                    <span data-icon="calendar"></span>
+                    <input type="date" id="planEndDate" value="2026-12-08" />
+                  </div>
+                </div>
+
+                <div class="form-control">
+                  <span>Travelers (1-20)</span>
+                  <div class="control-with-icon">
+                    <span data-icon="users"></span>
+                    <input type="number" id="planTravellers" min="1" max="20" value="2" />
+                  </div>
+                </div>
+
+                <div class="form-control">
+                  <span>Stay Nights</span>
+                  <div class="control-with-icon">
+                    <span data-icon="bed"></span>
+                    <input type="number" id="planNights" min="1" max="30" value="3" />
+                  </div>
+                </div>
+
+                <div class="form-control span-2">
+                  <span>Preferred Transport Mode</span>
+                  <div class="style-chips" id="planModeChips">
+                    <button class="style-chip selected" data-mode="Train">🚆 Train</button>
+                    <button class="style-chip" data-mode="Flight">✈️ Flight</button>
+                    <button class="style-chip" data-mode="Bus">🚌 Luxury Bus</button>
+                    <button class="style-chip" data-mode="Ferry">⛴️ Ferry Boat</button>
+                  </div>
+                </div>
+
+                <div class="form-control span-2">
+                  <span>Target Budget (₹)</span>
+                  <div class="budget-input">
+                    <span>₹</span>
+                    <input type="number" id="planBudget" value="18000" min="2000" step="500" />
+                    <small>INR total target</small>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top:24px; display:flex; gap:12px;">
+                <button class="primary-button" id="saveTripBtn" style="flex:1;">
+                  <span data-icon="plus"></span>
+                  <span>Confirm &amp; Save Trip to MySQL Database</span>
+                </button>
+                <button class="primary-button secondary" id="calculateEstimateBtn">
+                  <span>Re-calculate</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Cost Breakdown Aside -->
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Real-Time Cost Breakdown</h2>
+              </div>
+              <div style="font-size:26px; font-weight:800; font-family:var(--display); color:var(--navy); margin-bottom:8px;" id="breakdownTotal">
+                ₹0
+              </div>
+              <p style="font-size:10px; color:#8596a6; margin-bottom:16px;">
+                Calculated directly from MySQL routes, hotel rates &amp; city daily expenses.
+              </p>
+
+              <div style="display:grid; gap:12px; font-size:11px;">
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid #edf1f5; padding-bottom:8px;">
+                  <span style="color:#6d8095;">Round-trip Transit:</span>
+                  <b id="breakdownTransport">₹0</b>
+                </div>
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid #edf1f5; padding-bottom:8px;">
+                  <span style="color:#6d8095;">Rooms Required:</span>
+                  <b id="breakdownRooms">1 Room (2 Guests)</b>
+                </div>
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid #edf1f5; padding-bottom:8px;">
+                  <span style="color:#6d8095;">Accommodation (Tariff × Rooms × Nights):</span>
+                  <b id="breakdownHotel">₹0</b>
+                </div>
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid #edf1f5; padding-bottom:8px;">
+                  <span style="color:#6d8095;">City Daily Expenses:</span>
+                  <b id="breakdownDaily">₹0</b>
+                </div>
+                <div style="display:flex; justify-content:space-between; padding-top:4px; font-weight:700; color:var(--navy);">
+                  <span>Estimated Total:</span>
+                  <span id="breakdownSummaryTotal" style="color:#2b668f;">₹0</span>
+                </div>
+              </div>
+
+              <div style="margin-top:20px; padding:12px; background:#f4f8fb; border-radius:10px; font-size:10px; color:#55697d; line-height:1.5;">
+                <b>💡 Database rule:</b> Inserting this trip will write to the MySQL <code>Trip</code> table and update your trip ledger in real time.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. MY TRIPS PAGE -->
+        <section class="page" id="page-trips" data-page-content="trips">
+          <div class="section-heading" style="margin-bottom:18px;">
+            <div>
+              <span class="eyebrow">MYSQL TRIP TABLE LEDGER</span>
+              <h2>My Trips &amp; Itineraries</h2>
+            </div>
+            <button class="primary-button" data-page="planner">
+              <span data-icon="plus"></span>
+              <span>New Trip</span>
+            </button>
+          </div>
+
+          <div id="tripsList" class="trip-list">
+            <!-- Populated from MySQL Trip table -->
+          </div>
+        </section>
+
+        <!-- 5. STAYS & TRANSPORT PAGE -->
+        <section class="page" id="page-stays" data-page-content="stays">
+          <div class="section-heading" style="margin-bottom:18px;">
+            <div>
+              <span class="eyebrow">VERIFIED ACCOMMODATIONS &amp; TRANSIT</span>
+              <h2>Stays &amp; Transport Hubs</h2>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px; margin-bottom:16px;">
+            <button class="primary-button" id="tabStaysBtn">Hotels &amp; Havelis</button>
+            <button class="primary-button secondary" id="tabTransportBtn">Transit Routes</button>
+          </div>
+
+          <div id="staysView">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+              <label for="hotelStateFilter" style="font-size:12px; font-weight:700; color:#334155;">Filter Hotels by State/UT:</label>
+              <select id="hotelStateFilter" class="state-dropdown-filter" style="max-width:280px;">
+                <option value="ALL">All 36 States &amp; Union Territories</option>
+              </select>
+            </div>
+            <div class="property-list" id="propertyList">
+              <!-- Populated from MySQL Hotel table -->
+            </div>
+          </div>
+
+          <div id="transportView" style="display:none;">
+            <div class="filter-bar-container" style="margin-top:0; margin-bottom:14px;">
+              <div class="filter-group-left">
+                <span style="font-size:12px; font-weight:700; color:#334155;">Filter by Mode:</span>
+                <div class="region-filter-pills" id="routeModePills">
+                  <button class="region-pill active" data-route-mode="ALL">All Routes</button>
+                  <button class="region-pill" data-route-mode="Flight">✈️ Flights</button>
+                  <button class="region-pill" data-route-mode="Train">🚆 Trains</button>
+                  <button class="region-pill" data-route-mode="Bus">🚌 Buses</button>
+                  <button class="region-pill" data-route-mode="Ferry">⛴️ Ferries</button>
+                </div>
+              </div>
+              <div class="results-count-badge" id="routeCountBadge">26 direct routes</div>
+            </div>
+            <div class="transport-list" id="transportList">
+              <!-- Populated from MySQL Route table -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. SQL STUDIO & DATABASE MANAGER PAGE -->
+        <section class="page" id="page-database" data-page-content="database">
+          <div class="sql-studio">
+            <div class="sql-studio-head">
+              <div>
+                <span class="eyebrow" style="color:#f2aa74;">LIVE MYSQL 8.0 INTERFACE</span>
+                <h2>Database Management Studio</h2>
+                <p>Run raw SQL queries or use the interactive visual table editor to add, edit, and delete records directly in the MySQL <code>itadms</code> database.</p>
+              </div>
+              <div class="db-connected-tag">
+                <span class="status-dot"></span>
+                <span>MySQL Connected: itadms (port 5000)</span>
+              </div>
+            </div>
+
+            <!-- Studio Tabs -->
+            <div class="studio-tabs">
+              <button class="studio-tab-btn active" id="tabSqlConsole">▶ Raw SQL Console</button>
+              <button class="studio-tab-btn" id="tabTableManager">📋 Visual Table Browser &amp; CRUD</button>
+            </div>
+
+            <!-- Tab 1: SQL Console -->
+            <div id="viewSqlConsole">
+              <div class="sql-console-grid">
+                <!-- Editor Panel -->
+                <div class="sql-editor-panel">
+                  <div class="sql-toolbar">
+                    <span>QUERY EDITOR</span>
+                    <div class="sql-examples">
+                      <button class="sql-chip-btn" data-sql="SELECT state_name, state_code, region, capital FROM State ORDER BY region, state_name;">States (36)</button>
+                      <button class="sql-chip-btn" data-sql="SELECT city_name, state, city_type, avg_daily_expense FROM City ORDER BY state, city_name;">Cities (65)</button>
+                      <button class="sql-chip-btn" data-sql="SELECT customer_id, customer_name, home_city, preferred_type, email FROM Customer;">Customers</button>
+                      <button class="sql-chip-btn" data-sql="SELECT route_id, from_city, to_city, transport_mode, fare_per_person FROM Route WHERE transport_mode = 'Ferry';">Ferry Routes</button>
+                      <button class="sql-chip-btn" data-sql="SELECT hotel_name, city_name, state, star_category, price_per_night, rating FROM Hotel WHERE star_category = 5;">5★ Hotels</button>
+                      <button class="sql-chip-btn" data-sql="SELECT trip_id, customer_name, city_name, num_rooms, budget, status FROM Trip;">Trips</button>
+                      <button class="sql-chip-btn" data-sql="SELECT payment_id, trip_id, payment_type, amount, payment_status FROM Payment;">Payments</button>
+                      <button class="sql-chip-btn" data-sql="SELECT review_id, hotel_id, customer_id, rating, review_text FROM Review;">Reviews</button>
+                      <button class="sql-chip-btn" data-sql="SELECT log_id, trip_id, old_status, new_status, changed_by, change_time FROM Trip_Status_Log ORDER BY log_id DESC;">Status Audit Log</button>
+                      <button class="sql-chip-btn" data-sql="SHOW TABLES;">Show 16 Tables</button>
+                    </div>
+                  </div>
+                  <textarea id="sqlEditor" spellcheck="false">SELECT * FROM City ORDER BY city_name ASC;</textarea>
+                  <div class="sql-editor-actions">
+                    <span>Press <code>Ctrl / ⌘ + Enter</code> to execute</span>
+                    <button class="sql-run-btn" id="runSqlBtn">
+                      <span>Execute Query</span>
+                      <span>▶</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Output Panel -->
+                <div class="sql-output-panel">
+                  <div class="sql-output-head">
+                    <span>EXECUTION RESULTS</span>
+                    <button class="sql-chip-btn" id="clearSqlOutput">Clear</button>
+                  </div>
+                  <div class="sql-status" id="sqlStatus">Ready to execute query on MySQL database.</div>
+                  <div class="sql-results-wrap" id="sqlResults">
+                    <p style="color:#788f9f; font-size:11px; padding:20px; text-align:center;">Execute a query to inspect live database output.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 2: Visual Table Browser & CRUD -->
+            <div id="viewTableManager" style="display:none;">
+              <div class="table-browser-toolbar">
+                <div class="table-select-wrap">
+                  <label for="tableSelector">Select Table:</label>
+                  <select id="tableSelector" class="table-select">
+                    <!-- Populated from /api/tables -->
+                  </select>
+                </div>
+                <div class="crud-btn-group">
+                  <button class="crud-add-btn" id="addNewRecordBtn">
+                    <span>+ Add New Record</span>
+                  </button>
+                  <button class="crud-refresh-btn" id="refreshTableBtn">
+                    <span>🔄 Refresh Table</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="browser-table-wrap" id="browserTableWrap">
+                <p style="color:#8fa1b3; padding:24px; text-align:center;">Loading table data from MySQL...</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. RECOMMENDATIONS PAGE -->
+        <section class="page" id="page-recommendations" data-page-content="recommendations">
+          <div class="section-heading" style="margin-bottom:18px;">
+            <div>
+              <span class="eyebrow">TAILORED FOR YOU</span>
+              <h2>Curated Trip Recommendations</h2>
+            </div>
+          </div>
+          <div class="destination-grid" id="recommendationsGrid"></div>
+        </section>
+
+        <!-- 8. SAVED PLACES PAGE -->
+        <section class="page" id="page-saved" data-page-content="saved">
+          <div class="section-heading" style="margin-bottom:18px;">
+            <div>
+              <span class="eyebrow">BOOKMARKED DESTINATIONS</span>
+              <h2>Your Saved Places</h2>
+            </div>
+          </div>
+          <div class="destination-grid" id="savedGrid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Modal Overlay -->
+  <div class="overlay" id="modalOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastMessage">Action completed</span>
+  </div>
+
+  <script>
+// =====================================================================
+// ITADMS Client-Side Application Code
+// Connects to MySQL Backend on http://localhost:5000
+// =====================================================================
+const IS_ANDROID_WEBVIEW = /Android/i.test(navigator.userAgent) && window.location.protocol === 'file:';
+const API = IS_ANDROID_WEBVIEW ? 'http://10.0.2.2:5000' : 'http://localhost:5000';
+
+const ICONS = {
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m16.2 7.8-2.6 5.8-5.8 2.6 2.6-5.8 5.8-2.6Z"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/>',
+  bed: '<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 14h18M6 10V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v3M12 10V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v3M3 18v2m18-2v2"/>',
+  sparkles: '<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/>',
+  heart: '<path d="M20.8 8.6c0 4.4-8.8 10.2-8.8 10.2S3.2 13 3.2 8.6A4.6 4.6 0 0 1 12 6.2a4.6 4.6 0 0 1 8.8 2.4Z"/>',
+  headphones: '<path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 1-2Zm16 0h-3v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-1-2Z"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>',
+  'map-pin': '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  plane: '<path d="m21 3-7.5 18-3.5-7-7-3.5L21 3ZM10 14l5-5"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/>',
+  search: '<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/>',
+  wallet: '<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 8h16a2 2 0 0 1 2 2v2h-5a2 2 0 0 0 0 4h5M16 14h.01"/>',
+  sliders: '<path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M2 14h4m4-6h4m4 8h4"/>',
+  refresh: '<path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 2M4 16l2 2a7 7 0 0 0 12.5-3"/>',
+};
+
+// Render icons
+function renderIcons() {
+  document.querySelectorAll('[data-icon]').forEach((el) => {
+    const k = el.dataset.icon;
+    el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k] || ICONS.sparkles}</svg>`;
+  });
+}
+
+// City & Hotel image mapping using all 13 verified local assets tailored to geography & type
+const TYPE_FALLBACK_IMAGES = {
+  'Beach': 'assets/goa-beach.jpg',
+  'Hill': 'assets/mussoorie-hills.jpg',
+  'Heritage': 'assets/rajasthan-palace.jpg',
+  'Religious': 'assets/rishikesh-river.jpg',
+  'Adventure': 'assets/shimla-snow.jpg',
+  'City': 'assets/mumbai-skyline.jpg'
+};
+
+const CITY_IMAGES = {
+  // North & Himalayas
+  'Delhi': 'assets/delhi-heritage.jpg',
+  'Agra': 'assets/agra-taj.jpg',
+  'Jaipur': 'assets/jaipur-city.jpg',
+  'Udaipur': 'assets/udaipur-lake.jpg',
+  'Jodhpur': 'assets/rajasthan-palace.jpg',
+  'Jaisalmer': 'assets/rajasthan-palace.jpg',
+  'Mussoorie': 'assets/mussoorie-hills.jpg',
+  'Shimla': 'assets/shimla-snow.jpg',
+  'Manali': 'assets/shimla-snow.jpg',
+  'Nainital': 'assets/nainital-lake.jpg',
+  'Rishikesh': 'assets/rishikesh-river.jpg',
+  'Dehradun': 'assets/dehradun-valley.jpg',
+  'Varanasi': 'assets/rishikesh-river.jpg',
+  'Ayodhya': 'assets/agra-taj.jpg',
+  'Lucknow': 'assets/rajasthan-palace.jpg',
+  'Amritsar': 'assets/old-city-hotel.jpg',
+  'Gurugram': 'assets/mumbai-skyline.jpg',
+  'Kurukshetra': 'assets/delhi-heritage.jpg',
+  'Chandigarh': 'assets/mumbai-skyline.jpg',
+  'Srinagar': 'assets/nainital-lake.jpg',
+  'Gulmarg': 'assets/shimla-snow.jpg',
+  'Leh': 'assets/shimla-snow.jpg',
+
+  // Islands & Coastal Beaches
+  'Goa': 'assets/goa-beach.jpg',
+  'Port Blair': 'assets/goa-beach.jpg',
+  'Havelock Island': 'assets/goa-beach.jpg',
+  'Kavaratti': 'assets/goa-beach.jpg',
+  'Bangaram Island': 'assets/goa-beach.jpg',
+  'Alibaug': 'assets/goa-beach.jpg',
+  'Daman': 'assets/goa-beach.jpg',
+  'Puducherry': 'assets/old-city-hotel.jpg',
+  'Visakhapatnam': 'assets/goa-beach.jpg',
+
+  // West, Central & South
+  'Mumbai': 'assets/mumbai-skyline.jpg',
+  'Pune': 'assets/dehradun-valley.jpg',
+  'Ahmedabad': 'assets/old-city-hotel.jpg',
+  'Rann of Kutch': 'assets/rajasthan-palace.jpg',
+  'Bhopal': 'assets/nainital-lake.jpg',
+  'Khajuraho': 'assets/delhi-heritage.jpg',
+  'Raipur': 'assets/mumbai-skyline.jpg',
+  'Bastar': 'assets/dehradun-valley.jpg',
+  'Tirupati': 'assets/rishikesh-river.jpg',
+  'Bengaluru': 'assets/mumbai-skyline.jpg',
+  'Mysuru': 'assets/rajasthan-palace.jpg',
+  'Coorg': 'assets/mussoorie-hills.jpg',
+  'Kochi': 'assets/udaipur-lake.jpg',
+  'Munnar': 'assets/mussoorie-hills.jpg',
+  'Chennai': 'assets/mumbai-skyline.jpg',
+  'Ooty': 'assets/mussoorie-hills.jpg',
+  'Madurai': 'assets/old-city-hotel.jpg',
+  'Hyderabad': 'assets/rajasthan-palace.jpg',
+
+  // East & Northeast
+  'Patna': 'assets/delhi-heritage.jpg',
+  'Bodh Gaya': 'assets/rishikesh-river.jpg',
+  'Ranchi': 'assets/dehradun-valley.jpg',
+  'Bhubaneswar': 'assets/old-city-hotel.jpg',
+  'Puri': 'assets/goa-beach.jpg',
+  'Kolkata': 'assets/old-city-hotel.jpg',
+  'Darjeeling': 'assets/mussoorie-hills.jpg',
+  'Tawang': 'assets/shimla-snow.jpg',
+  'Guwahati': 'assets/rishikesh-river.jpg',
+  'Kaziranga': 'assets/dehradun-valley.jpg',
+  'Imphal': 'assets/nainital-lake.jpg',
+  'Shillong': 'assets/mussoorie-hills.jpg',
+  'Aizawl': 'assets/dehradun-valley.jpg',
+  'Kohima': 'assets/mussoorie-hills.jpg',
+  'Gangtok': 'assets/shimla-snow.jpg',
+  'Agartala': 'assets/rajasthan-palace.jpg'
+};
+const FALLBACK_IMAGE = 'assets/india-travel.jpg'; // overwritten dynamically via getTypeFallback
+
+function getTypeFallback(cityType) {
+  return TYPE_FALLBACK_IMAGES[cityType] || 'assets/old-city-hotel.jpg';
+}
+
+function getCityImage(cityName, cityType) {
+  if (CITY_IMAGES[cityName]) return CITY_IMAGES[cityName];
+  const cityObj = (typeof CITIES !== 'undefined' && CITIES.length ? CITIES : DEFAULT_CITIES).find(c => c.city_name === cityName);
+  return getTypeFallback(cityType || (cityObj && cityObj.city_type));
+}
+
+function getHotelImage(hotel) {
+  const name = (hotel.hotel_name || '').toLowerCase();
+  const city = hotel.city_name || '';
+  if (name.includes('palace') || name.includes('haveli') || name.includes('fortress') || name.includes('mahal')) {
+    return city === 'Jaipur' ? 'assets/jaipur-city.jpg' : 'assets/rajasthan-palace.jpg';
+  }
+  if (name.includes('lake') || name.includes('pichola') || name.includes('dal') || name.includes('boatyard') || name.includes('lagoon')) {
+    return (hotel.hotel_id % 2 === 0) ? 'assets/udaipur-lake.jpg' : 'assets/nainital-lake.jpg';
+  }
+  if (name.includes('beach') || name.includes('sea') || name.includes('coral') || name.includes('havelock') || name.includes('promenade')) {
+    return (hotel.hotel_id % 3 === 0) ? 'assets/udaipur-lake.jpg' : 'assets/goa-beach.jpg';
+  }
+  if (name.includes('himalayan') || name.includes('snow') || name.includes('wildflower') || name.includes('ladakh') || name.includes('pine')) {
+    return 'assets/shimla-snow.jpg';
+  }
+  if (name.includes('mountain') || name.includes('walnut') || name.includes('tea') || name.includes('resort')) {
+    return (hotel.hotel_id % 2 === 0) ? 'assets/mussoorie-hills.jpg' : 'assets/old-city-hotel.jpg';
+  }
+  if (name.includes('ganga') || name.includes('yoga') || name.includes('kashi')) {
+    return 'assets/rishikesh-river.jpg';
+  }
+  return getCityImage(city) || 'assets/old-city-hotel.jpg';
+}
+
+function svgIcon(k) {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k] || ICONS.sparkles}</svg>`;
+}
+
+const formatRupee = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
+function escapeHtml(s) {
+  if (s === null || s === undefined) return '';
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMessage').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// State
+let CITIES = [];
+let HOTELS = [];
+let ROUTES = [];
+let TRIPS = [];
+let SAVED = new Set(['Jaipur', 'Udaipur', 'Goa']);
+let CURRENT_TABLE_DATA = null;
+
+// Page Navigation
+const pageNames = {
+  discover: 'Discover',
+  dashboard: 'Overview',
+  planner: 'Plan a trip',
+  trips: 'My trips',
+  stays: 'Stays & transport',
+  database: 'SQL Studio & DB',
+  recommendations: 'For you',
+  saved: 'Saved places',
+};
+
+function goPage(name) {
+  if (!pageNames[name]) return;
+  document.querySelectorAll('.page').forEach((p) => p.classList.toggle('active', p.dataset.pageContent === name));
+  document.querySelectorAll('.nav-item[data-page]').forEach((b) => b.classList.toggle('active', b.dataset.page === name));
+  document.getElementById('pageCrumb').textContent = pageNames[name];
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarBackdrop')?.classList.remove('open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// =====================================================================
+// Curated Default Datasets (3NF Relational Fallback Engine)
+// Seamlessly active whenever MySQL backend is offline or reconnecting
+// =====================================================================
+const DEFAULT_STATES = [
+  {
+    "state_id": 1,
+    "state_code": "AP",
+    "state_name": "Andhra Pradesh",
+    "region": "South",
+    "capital": "Amaravati",
+    "is_ut": false
+  },
+  {
+    "state_id": 2,
+    "state_code": "AR",
+    "state_name": "Arunachal Pradesh",
+    "region": "Northeast",
+    "capital": "Itanagar",
+    "is_ut": false
+  },
+  {
+    "state_id": 3,
+    "state_code": "AS",
+    "state_name": "Assam",
+    "region": "Northeast",
+    "capital": "Dispur",
+    "is_ut": false
+  },
+  {
+    "state_id": 4,
+    "state_code": "BR",
+    "state_name": "Bihar",
+    "region": "East",
+    "capital": "Patna",
+    "is_ut": false
+  },
+  {
+    "state_id": 5,
+    "state_code": "CG",
+    "state_name": "Chhattisgarh",
+    "region": "Central",
+    "capital": "Raipur",
+    "is_ut": false
+  },
+  {
+    "state_id": 6,
+    "state_code": "GA",
+    "state_name": "Goa",
+    "region": "West",
+    "capital": "Panaji",
+    "is_ut": false
+  },
+  {
+    "state_id": 7,
+    "state_code": "GJ",
+    "state_name": "Gujarat",
+    "region": "West",
+    "capital": "Gandhinagar",
+    "is_ut": false
+  },
+  {
+    "state_id": 8,
+    "state_code": "HR",
+    "state_name": "Haryana",
+    "region": "North",
+    "capital": "Chandigarh",
+    "is_ut": false
+  },
+  {
+    "state_id": 9,
+    "state_code": "HP",
+    "state_name": "Himachal Pradesh",
+    "region": "North",
+    "capital": "Shimla",
+    "is_ut": false
+  },
+  {
+    "state_id": 10,
+    "state_code": "JH",
+    "state_name": "Jharkhand",
+    "region": "East",
+    "capital": "Ranchi",
+    "is_ut": false
+  },
+  {
+    "state_id": 11,
+    "state_code": "KA",
+    "state_name": "Karnataka",
+    "region": "South",
+    "capital": "Bengaluru",
+    "is_ut": false
+  },
+  {
+    "state_id": 12,
+    "state_code": "KL",
+    "state_name": "Kerala",
+    "region": "South",
+    "capital": "Thiruvananthapuram",
+    "is_ut": false
+  },
+  {
+    "state_id": 13,
+    "state_code": "MP",
+    "state_name": "Madhya Pradesh",
+    "region": "Central",
+    "capital": "Bhopal",
+    "is_ut": false
+  },
+  {
+    "state_id": 14,
+    "state_code": "MH",
+    "state_name": "Maharashtra",
+    "region": "West",
+    "capital": "Mumbai",
+    "is_ut": false
+  },
+  {
+    "state_id": 15,
+    "state_code": "MN",
+    "state_name": "Manipur",
+    "region": "Northeast",
+    "capital": "Imphal",
+    "is_ut": false
+  },
+  {
+    "state_id": 16,
+    "state_code": "ML",
+    "state_name": "Meghalaya",
+    "region": "Northeast",
+    "capital": "Shillong",
+    "is_ut": false
+  },
+  {
+    "state_id": 17,
+    "state_code": "MZ",
+    "state_name": "Mizoram",
+    "region": "Northeast",
+    "capital": "Aizawl",
+    "is_ut": false
+  },
+  {
+    "state_id": 18,
+    "state_code": "NL",
+    "state_name": "Nagaland",
+    "region": "Northeast",
+    "capital": "Kohima",
+    "is_ut": false
+  },
+  {
+    "state_id": 19,
+    "state_code": "OD",
+    "state_name": "Odisha",
+    "region": "East",
+    "capital": "Bhubaneswar",
+    "is_ut": false
+  },
+  {
+    "state_id": 20,
+    "state_code": "PB",
+    "state_name": "Punjab",
+    "region": "North",
+    "capital": "Chandigarh",
+    "is_ut": false
+  },
+  {
+    "state_id": 21,
+    "state_code": "RJ",
+    "state_name": "Rajasthan",
+    "region": "West",
+    "capital": "Jaipur",
+    "is_ut": false
+  },
+  {
+    "state_id": 22,
+    "state_code": "SK",
+    "state_name": "Sikkim",
+    "region": "Northeast",
+    "capital": "Gangtok",
+    "is_ut": false
+  },
+  {
+    "state_id": 23,
+    "state_code": "TN",
+    "state_name": "Tamil Nadu",
+    "region": "South",
+    "capital": "Chennai",
+    "is_ut": false
+  },
+  {
+    "state_id": 24,
+    "state_code": "TS",
+    "state_name": "Telangana",
+    "region": "South",
+    "capital": "Hyderabad",
+    "is_ut": false
+  },
+  {
+    "state_id": 25,
+    "state_code": "TR",
+    "state_name": "Tripura",
+    "region": "Northeast",
+    "capital": "Agartala",
+    "is_ut": false
+  },
+  {
+    "state_id": 26,
+    "state_code": "UP",
+    "state_name": "Uttar Pradesh",
+    "region": "North",
+    "capital": "Lucknow",
+    "is_ut": false
+  },
+  {
+    "state_id": 27,
+    "state_code": "UK",
+    "state_name": "Uttarakhand",
+    "region": "North",
+    "capital": "Dehradun",
+    "is_ut": false
+  },
+  {
+    "state_id": 28,
+    "state_code": "WB",
+    "state_name": "West Bengal",
+    "region": "East",
+    "capital": "Kolkata",
+    "is_ut": false
+  },
+  {
+    "state_id": 29,
+    "state_code": "AN",
+    "state_name": "Andaman and Nicobar Islands",
+    "region": "Islands",
+    "capital": "Port Blair",
+    "is_ut": true
+  },
+  {
+    "state_id": 30,
+    "state_code": "CH",
+    "state_name": "Chandigarh",
+    "region": "North",
+    "capital": "Chandigarh",
+    "is_ut": true
+  },
+  {
+    "state_id": 31,
+    "state_code": "DN",
+    "state_name": "Dadra and Nagar Haveli and Daman and Diu",
+    "region": "West",
+    "capital": "Daman",
+    "is_ut": true
+  },
+  {
+    "state_id": 32,
+    "state_code": "DL",
+    "state_name": "Delhi",
+    "region": "North",
+    "capital": "New Delhi",
+    "is_ut": true
+  },
+  {
+    "state_id": 33,
+    "state_code": "JK",
+    "state_name": "Jammu and Kashmir",
+    "region": "North",
+    "capital": "Srinagar",
+    "is_ut": true
+  },
+  {
+    "state_id": 34,
+    "state_code": "LA",
+    "state_name": "Ladakh",
+    "region": "North",
+    "capital": "Leh",
+    "is_ut": true
+  },
+  {
+    "state_id": 35,
+    "state_code": "LD",
+    "state_name": "Lakshadweep",
+    "region": "Islands",
+    "capital": "Kavaratti",
+    "is_ut": true
+  },
+  {
+    "state_id": 36,
+    "state_code": "PY",
+    "state_name": "Puducherry",
+    "region": "South",
+    "capital": "Puducherry",
+    "is_ut": true
+  }
+];
+
+const DEFAULT_CITIES = [
+  {
+    "city_id": 1,
+    "city_name": "Delhi",
+    "state_id": 32,
+    "state": "Delhi",
+    "city_type": "Heritage",
+    "avg_daily_expense": 1800,
+    "attraction_count": 5
+  },
+  {
+    "city_id": 2,
+    "city_name": "Jaipur",
+    "state_id": 21,
+    "state": "Rajasthan",
+    "city_type": "Heritage",
+    "avg_daily_expense": 1500,
+    "attraction_count": 4
+  },
+  {
+    "city_id": 3,
+    "city_name": "Goa",
+    "state_id": 6,
+    "state": "Goa",
+    "city_type": "Beach",
+    "avg_daily_expense": 2200,
+    "attraction_count": 4
+  },
+  {
+    "city_id": 4,
+    "city_name": "Udaipur",
+    "state_id": 21,
+    "state": "Rajasthan",
+    "city_type": "Heritage",
+    "avg_daily_expense": 1700,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 5,
+    "city_name": "Agra",
+    "state_id": 26,
+    "state": "Uttar Pradesh",
+    "city_type": "Heritage",
+    "avg_daily_expense": 1400,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 6,
+    "city_name": "Manali",
+    "state_id": 9,
+    "state": "Himachal Pradesh",
+    "city_type": "Hill",
+    "avg_daily_expense": 1600,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 7,
+    "city_name": "Mussoorie",
+    "state_id": 27,
+    "state": "Uttarakhand",
+    "city_type": "Hill",
+    "avg_daily_expense": 1500,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 8,
+    "city_name": "Shimla",
+    "state_id": 9,
+    "state": "Himachal Pradesh",
+    "city_type": "Hill",
+    "avg_daily_expense": 1600,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 9,
+    "city_name": "Rishikesh",
+    "state_id": 27,
+    "state": "Uttarakhand",
+    "city_type": "Adventure",
+    "avg_daily_expense": 1200,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 10,
+    "city_name": "Varanasi",
+    "state_id": 26,
+    "state": "Uttar Pradesh",
+    "city_type": "Religious",
+    "avg_daily_expense": 1100,
+    "attraction_count": 4
+  },
+  {
+    "city_id": 11,
+    "city_name": "Mumbai",
+    "state_id": 14,
+    "state": "Maharashtra",
+    "city_type": "City",
+    "avg_daily_expense": 2200,
+    "attraction_count": 4
+  },
+  {
+    "city_id": 12,
+    "city_name": "Dehradun",
+    "state_id": 27,
+    "state": "Uttarakhand",
+    "city_type": "City",
+    "avg_daily_expense": 1300,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 13,
+    "city_name": "Nainital",
+    "state_id": 27,
+    "state": "Uttarakhand",
+    "city_type": "Hill",
+    "avg_daily_expense": 1500,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 14,
+    "city_name": "Port Blair",
+    "state_id": 29,
+    "state": "Andaman and Nicobar Islands",
+    "city_type": "Beach",
+    "avg_daily_expense": 2400,
+    "attraction_count": 4
+  },
+  {
+    "city_id": 15,
+    "city_name": "Havelock Island",
+    "state_id": 29,
+    "state": "Andaman and Nicobar Islands",
+    "city_type": "Beach",
+    "avg_daily_expense": 2800,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 16,
+    "city_name": "Kavaratti",
+    "state_id": 35,
+    "state": "Lakshadweep",
+    "city_type": "Beach",
+    "avg_daily_expense": 2600,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 17,
+    "city_name": "Bangaram Island",
+    "state_id": 35,
+    "state": "Lakshadweep",
+    "city_type": "Beach",
+    "avg_daily_expense": 3200,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 18,
+    "city_name": "Alibaug",
+    "state_id": 14,
+    "state": "Maharashtra",
+    "city_type": "Beach",
+    "avg_daily_expense": 1900,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 19,
+    "city_name": "Srinagar",
+    "state_id": 33,
+    "state": "Jammu and Kashmir",
+    "city_type": "Hill",
+    "avg_daily_expense": 2100,
+    "attraction_count": 4
+  },
+  {
+    "city_id": 20,
+    "city_name": "Gulmarg",
+    "state_id": 33,
+    "state": "Jammu and Kashmir",
+    "city_type": "Hill",
+    "avg_daily_expense": 2500,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 21,
+    "city_name": "Leh",
+    "state_id": 34,
+    "state": "Ladakh",
+    "city_type": "Adventure",
+    "avg_daily_expense": 2200,
+    "attraction_count": 4
+  },
+  {
+    "city_id": 22,
+    "city_name": "Chandigarh",
+    "state_id": 30,
+    "state": "Chandigarh",
+    "city_type": "City",
+    "avg_daily_expense": 1600,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 23,
+    "city_name": "Daman",
+    "state_id": 31,
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "city_type": "Beach",
+    "avg_daily_expense": 1400,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 24,
+    "city_name": "Puducherry",
+    "state_id": 36,
+    "state": "Puducherry",
+    "city_type": "Beach",
+    "avg_daily_expense": 1800,
+    "attraction_count": 4
+  },
+  {
+    "city_id": 25,
+    "city_name": "Visakhapatnam",
+    "state_id": 1,
+    "state": "Andhra Pradesh",
+    "city_type": "Beach",
+    "avg_daily_expense": 1500,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 26,
+    "city_name": "Tirupati",
+    "state_id": 1,
+    "state": "Andhra Pradesh",
+    "city_type": "Religious",
+    "avg_daily_expense": 1200,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 27,
+    "city_name": "Bengaluru",
+    "state_id": 11,
+    "state": "Karnataka",
+    "city_type": "City",
+    "avg_daily_expense": 2100,
+    "attraction_count": 4
+  },
+  {
+    "city_id": 28,
+    "city_name": "Mysuru",
+    "state_id": 11,
+    "state": "Karnataka",
+    "city_type": "Heritage",
+    "avg_daily_expense": 1400,
+    "attraction_count": 4
+  },
+  {
+    "city_id": 29,
+    "city_name": "Coorg",
+    "state_id": 11,
+    "state": "Karnataka",
+    "city_type": "Hill",
+    "avg_daily_expense": 1700,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 30,
+    "city_name": "Kochi",
+    "state_id": 12,
+    "state": "Kerala",
+    "city_type": "Heritage",
+    "avg_daily_expense": 1800,
+    "attraction_count": 4
+  },
+  {
+    "city_id": 31,
+    "city_name": "Munnar",
+    "state_id": 12,
+    "state": "Kerala",
+    "city_type": "Hill",
+    "avg_daily_expense": 1600,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 32,
+    "city_name": "Chennai",
+    "state_id": 23,
+    "state": "Tamil Nadu",
+    "city_type": "City",
+    "avg_daily_expense": 1800,
+    "attraction_count": 4
+  },
+  {
+    "city_id": 33,
+    "city_name": "Ooty",
+    "state_id": 23,
+    "state": "Tamil Nadu",
+    "city_type": "Hill",
+    "avg_daily_expense": 1600,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 34,
+    "city_name": "Madurai",
+    "state_id": 23,
+    "state": "Tamil Nadu",
+    "city_type": "Religious",
+    "avg_daily_expense": 1300,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 35,
+    "city_name": "Hyderabad",
+    "state_id": 24,
+    "state": "Telangana",
+    "city_type": "City",
+    "avg_daily_expense": 1900,
+    "attraction_count": 4
+  },
+  {
+    "city_id": 36,
+    "city_name": "Ahmedabad",
+    "state_id": 7,
+    "state": "Gujarat",
+    "city_type": "Heritage",
+    "avg_daily_expense": 1600,
+    "attraction_count": 4
+  },
+  {
+    "city_id": 37,
+    "city_name": "Rann of Kutch",
+    "state_id": 7,
+    "state": "Gujarat",
+    "city_type": "Adventure",
+    "avg_daily_expense": 2200,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 38,
+    "city_name": "Pune",
+    "state_id": 14,
+    "state": "Maharashtra",
+    "city_type": "City",
+    "avg_daily_expense": 1700,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 39,
+    "city_name": "Bhopal",
+    "state_id": 13,
+    "state": "Madhya Pradesh",
+    "city_type": "Heritage",
+    "avg_daily_expense": 1400,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 40,
+    "city_name": "Khajuraho",
+    "state_id": 13,
+    "state": "Madhya Pradesh",
+    "city_type": "Heritage",
+    "avg_daily_expense": 1500,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 41,
+    "city_name": "Raipur",
+    "state_id": 5,
+    "state": "Chhattisgarh",
+    "city_type": "City",
+    "avg_daily_expense": 1300,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 42,
+    "city_name": "Bastar",
+    "state_id": 5,
+    "state": "Chhattisgarh",
+    "city_type": "Adventure",
+    "avg_daily_expense": 1200,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 43,
+    "city_name": "Patna",
+    "state_id": 4,
+    "state": "Bihar",
+    "city_type": "Heritage",
+    "avg_daily_expense": 1300,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 44,
+    "city_name": "Bodh Gaya",
+    "state_id": 4,
+    "state": "Bihar",
+    "city_type": "Religious",
+    "avg_daily_expense": 1200,
+    "attraction_count": 4
+  },
+  {
+    "city_id": 45,
+    "city_name": "Ranchi",
+    "state_id": 10,
+    "state": "Jharkhand",
+    "city_type": "Hill",
+    "avg_daily_expense": 1300,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 46,
+    "city_name": "Bhubaneswar",
+    "state_id": 19,
+    "state": "Odisha",
+    "city_type": "Heritage",
+    "avg_daily_expense": 1400,
+    "attraction_count": 4
+  },
+  {
+    "city_id": 47,
+    "city_name": "Puri",
+    "state_id": 19,
+    "state": "Odisha",
+    "city_type": "Religious",
+    "avg_daily_expense": 1300,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 48,
+    "city_name": "Kolkata",
+    "state_id": 28,
+    "state": "West Bengal",
+    "city_type": "City",
+    "avg_daily_expense": 1700,
+    "attraction_count": 4
+  },
+  {
+    "city_id": 49,
+    "city_name": "Darjeeling",
+    "state_id": 28,
+    "state": "West Bengal",
+    "city_type": "Hill",
+    "avg_daily_expense": 1600,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 50,
+    "city_name": "Tawang",
+    "state_id": 2,
+    "state": "Arunachal Pradesh",
+    "city_type": "Hill",
+    "avg_daily_expense": 1800,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 51,
+    "city_name": "Guwahati",
+    "state_id": 3,
+    "state": "Assam",
+    "city_type": "City",
+    "avg_daily_expense": 1500,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 52,
+    "city_name": "Kaziranga",
+    "state_id": 3,
+    "state": "Assam",
+    "city_type": "Adventure",
+    "avg_daily_expense": 2000,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 53,
+    "city_name": "Imphal",
+    "state_id": 15,
+    "state": "Manipur",
+    "city_type": "Heritage",
+    "avg_daily_expense": 1400,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 54,
+    "city_name": "Shillong",
+    "state_id": 16,
+    "state": "Meghalaya",
+    "city_type": "Hill",
+    "avg_daily_expense": 1600,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 55,
+    "city_name": "Aizawl",
+    "state_id": 17,
+    "state": "Mizoram",
+    "city_type": "Hill",
+    "avg_daily_expense": 1400,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 56,
+    "city_name": "Kohima",
+    "state_id": 18,
+    "state": "Nagaland",
+    "city_type": "Hill",
+    "avg_daily_expense": 1500,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 57,
+    "city_name": "Gangtok",
+    "state_id": 22,
+    "state": "Sikkim",
+    "city_type": "Hill",
+    "avg_daily_expense": 1700,
+    "attraction_count": 4
+  },
+  {
+    "city_id": 58,
+    "city_name": "Agartala",
+    "state_id": 25,
+    "state": "Tripura",
+    "city_type": "Heritage",
+    "avg_daily_expense": 1300,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 59,
+    "city_name": "Amritsar",
+    "state_id": 20,
+    "state": "Punjab",
+    "city_type": "Religious",
+    "avg_daily_expense": 1400,
+    "attraction_count": 4
+  },
+  {
+    "city_id": 60,
+    "city_name": "Gurugram",
+    "state_id": 8,
+    "state": "Haryana",
+    "city_type": "City",
+    "avg_daily_expense": 2200,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 61,
+    "city_name": "Kurukshetra",
+    "state_id": 8,
+    "state": "Haryana",
+    "city_type": "Religious",
+    "avg_daily_expense": 1100,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 62,
+    "city_name": "Jodhpur",
+    "state_id": 21,
+    "state": "Rajasthan",
+    "city_type": "Heritage",
+    "avg_daily_expense": 1500,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 63,
+    "city_name": "Jaisalmer",
+    "state_id": 21,
+    "state": "Rajasthan",
+    "city_type": "Adventure",
+    "avg_daily_expense": 1600,
+    "attraction_count": 3
+  },
+  {
+    "city_id": 64,
+    "city_name": "Ayodhya",
+    "state_id": 26,
+    "state": "Uttar Pradesh",
+    "city_type": "Religious",
+    "avg_daily_expense": 1200,
+    "attraction_count": 4
+  },
+  {
+    "city_id": 65,
+    "city_name": "Lucknow",
+    "state_id": 26,
+    "state": "Uttar Pradesh",
+    "city_type": "Heritage",
+    "avg_daily_expense": 1500,
+    "attraction_count": 4
+  }
+];
+
+const DEFAULT_HOTELS = [
+  {
+    "hotel_id": 101,
+    "hotel_name": "Hawa Mahal Heritage Haveli",
+    "city_id": 2,
+    "city_name": "Jaipur",
+    "state": "Rajasthan",
+    "price_per_night": 2800,
+    "star_category": 4,
+    "rating": 4.6
+  },
+  {
+    "hotel_id": 102,
+    "hotel_name": "Rambagh Palace Heritage Resort",
+    "city_id": 2,
+    "city_name": "Jaipur",
+    "state": "Rajasthan",
+    "price_per_night": 9500,
+    "star_category": 5,
+    "rating": 4.9
+  },
+  {
+    "hotel_id": 103,
+    "hotel_name": "ITC Rajputana Luxury Collection",
+    "city_id": 2,
+    "city_name": "Jaipur",
+    "state": "Rajasthan",
+    "price_per_night": 5400,
+    "star_category": 5,
+    "rating": 4.8
+  },
+  {
+    "hotel_id": 104,
+    "hotel_name": "The Oberoi Udaivilas",
+    "city_id": 4,
+    "city_name": "Udaipur",
+    "state": "Rajasthan",
+    "price_per_night": 14000,
+    "star_category": 5,
+    "rating": 4.9
+  },
+  {
+    "hotel_id": 105,
+    "hotel_name": "Lake Pichola Heritage View",
+    "city_id": 4,
+    "city_name": "Udaipur",
+    "state": "Rajasthan",
+    "price_per_night": 3200,
+    "star_category": 4,
+    "rating": 4.7
+  },
+  {
+    "hotel_id": 106,
+    "hotel_name": "Umaid Bhawan Palace Stay",
+    "city_id": 62,
+    "city_name": "Jodhpur",
+    "state": "Rajasthan",
+    "price_per_night": 8800,
+    "star_category": 5,
+    "rating": 4.9
+  },
+  {
+    "hotel_id": 107,
+    "hotel_name": "Suryagarh Heritage Fortress",
+    "city_id": 63,
+    "city_name": "Jaisalmer",
+    "state": "Rajasthan",
+    "price_per_night": 6200,
+    "star_category": 5,
+    "rating": 4.8
+  },
+  {
+    "hotel_id": 108,
+    "hotel_name": "The Imperial New Delhi",
+    "city_id": 1,
+    "city_name": "Delhi",
+    "state": "Delhi",
+    "price_per_night": 7500,
+    "star_category": 5,
+    "rating": 4.8
+  },
+  {
+    "hotel_id": 109,
+    "hotel_name": "Connaught Heritage Inn",
+    "city_id": 1,
+    "city_name": "Delhi",
+    "state": "Delhi",
+    "price_per_night": 2600,
+    "star_category": 3,
+    "rating": 4.3
+  },
+  {
+    "hotel_id": 110,
+    "hotel_name": "Taj Exotica Resort & Spa Benaulim",
+    "city_id": 3,
+    "city_name": "Goa",
+    "state": "Goa",
+    "price_per_night": 8900,
+    "star_category": 5,
+    "rating": 4.9
+  },
+  {
+    "hotel_id": 111,
+    "hotel_name": "Calangute Palm Beach Resort",
+    "city_id": 3,
+    "city_name": "Goa",
+    "state": "Goa",
+    "price_per_night": 3500,
+    "star_category": 4,
+    "rating": 4.6
+  },
+  {
+    "hotel_id": 112,
+    "hotel_name": "Baga Backpacker Beach Stay",
+    "city_id": 3,
+    "city_name": "Goa",
+    "state": "Goa",
+    "price_per_night": 1500,
+    "star_category": 3,
+    "rating": 4.2
+  },
+  {
+    "hotel_id": 113,
+    "hotel_name": "The Taj Mahal Palace Colaba",
+    "city_id": 11,
+    "city_name": "Mumbai",
+    "state": "Maharashtra",
+    "price_per_night": 12500,
+    "star_category": 5,
+    "rating": 4.9
+  },
+  {
+    "hotel_id": 114,
+    "hotel_name": "Marine Drive Sea View Hotel",
+    "city_id": 11,
+    "city_name": "Mumbai",
+    "state": "Maharashtra",
+    "price_per_night": 4200,
+    "star_category": 4,
+    "rating": 4.5
+  },
+  {
+    "hotel_id": 115,
+    "hotel_name": "Radisson Blu Resort & Spa Alibaug",
+    "city_id": 18,
+    "city_name": "Alibaug",
+    "state": "Maharashtra",
+    "price_per_night": 5800,
+    "star_category": 5,
+    "rating": 4.7
+  },
+  {
+    "hotel_id": 116,
+    "hotel_name": "Mandwa Coastal Beach Villa",
+    "city_id": 18,
+    "city_name": "Alibaug",
+    "state": "Maharashtra",
+    "price_per_night": 2900,
+    "star_category": 3,
+    "rating": 4.4
+  },
+  {
+    "hotel_id": 117,
+    "hotel_name": "Sea Shell Port Blair Beachfront",
+    "city_id": 14,
+    "city_name": "Port Blair",
+    "state": "Andaman and Nicobar Islands",
+    "price_per_night": 5200,
+    "star_category": 4,
+    "rating": 4.7
+  },
+  {
+    "hotel_id": 118,
+    "hotel_name": "Symphony Samudra Marine Park Resort",
+    "city_id": 14,
+    "city_name": "Port Blair",
+    "state": "Andaman and Nicobar Islands",
+    "price_per_night": 7400,
+    "star_category": 5,
+    "rating": 4.8
+  },
+  {
+    "hotel_id": 119,
+    "hotel_name": "Barefoot at Havelock Radhanagar",
+    "city_id": 15,
+    "city_name": "Havelock Island",
+    "state": "Andaman and Nicobar Islands",
+    "price_per_night": 8800,
+    "star_category": 5,
+    "rating": 4.9
+  },
+  {
+    "hotel_id": 120,
+    "hotel_name": "Silver Sand Beach Resort Havelock",
+    "city_id": 15,
+    "city_name": "Havelock Island",
+    "state": "Andaman and Nicobar Islands",
+    "price_per_night": 4600,
+    "star_category": 4,
+    "rating": 4.6
+  },
+  {
+    "hotel_id": 121,
+    "hotel_name": "Bangaram Island Coral Resort",
+    "city_id": 17,
+    "city_name": "Bangaram Island",
+    "state": "Lakshadweep",
+    "price_per_night": 7900,
+    "star_category": 4,
+    "rating": 4.8
+  },
+  {
+    "hotel_id": 122,
+    "hotel_name": "Kavaratti Lagoon Paradise Cottages",
+    "city_id": 16,
+    "city_name": "Kavaratti",
+    "state": "Lakshadweep",
+    "price_per_night": 4100,
+    "star_category": 3,
+    "rating": 4.5
+  },
+  {
+    "hotel_id": 123,
+    "hotel_name": "The Lalit Grand Palace Srinagar",
+    "city_id": 19,
+    "city_name": "Srinagar",
+    "state": "Jammu and Kashmir",
+    "price_per_night": 9200,
+    "star_category": 5,
+    "rating": 4.9
+  },
+  {
+    "hotel_id": 124,
+    "hotel_name": "Houseboat Dal Lake Heritage",
+    "city_id": 19,
+    "city_name": "Srinagar",
+    "state": "Jammu and Kashmir",
+    "price_per_night": 3400,
+    "star_category": 4,
+    "rating": 4.7
+  },
+  {
+    "hotel_id": 125,
+    "hotel_name": "The Khyber Himalayan Resort & Spa",
+    "city_id": 20,
+    "city_name": "Gulmarg",
+    "state": "Jammu and Kashmir",
+    "price_per_night": 12800,
+    "star_category": 5,
+    "rating": 4.9
+  },
+  {
+    "hotel_id": 126,
+    "hotel_name": "The Grand Dragon Ladakh",
+    "city_id": 21,
+    "city_name": "Leh",
+    "state": "Ladakh",
+    "price_per_night": 6900,
+    "star_category": 5,
+    "rating": 4.8
+  },
+  {
+    "hotel_id": 127,
+    "hotel_name": "Gomang Boutique Hotel Leh",
+    "city_id": 21,
+    "city_name": "Leh",
+    "state": "Ladakh",
+    "price_per_night": 3800,
+    "star_category": 4,
+    "rating": 4.6
+  },
+  {
+    "hotel_id": 128,
+    "hotel_name": "Palais de Mahe French Quarter",
+    "city_id": 24,
+    "city_name": "Puducherry",
+    "state": "Puducherry",
+    "price_per_night": 6500,
+    "star_category": 5,
+    "rating": 4.8
+  },
+  {
+    "hotel_id": 129,
+    "hotel_name": "Promenade Beach Hotel",
+    "city_id": 24,
+    "city_name": "Puducherry",
+    "state": "Puducherry",
+    "price_per_night": 3900,
+    "star_category": 4,
+    "rating": 4.6
+  },
+  {
+    "hotel_id": 130,
+    "hotel_name": "The Oberoi Sukhvilas Spa Resort",
+    "city_id": 22,
+    "city_name": "Chandigarh",
+    "state": "Chandigarh",
+    "price_per_night": 8500,
+    "star_category": 5,
+    "rating": 4.9
+  },
+  {
+    "hotel_id": 131,
+    "hotel_name": "The Deltin Hotel & Casino Daman",
+    "city_id": 23,
+    "city_name": "Daman",
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "price_per_night": 4800,
+    "star_category": 4,
+    "rating": 4.5
+  },
+  {
+    "hotel_id": 132,
+    "hotel_name": "JW Marriott Walnut Grove Resort",
+    "city_id": 7,
+    "city_name": "Mussoorie",
+    "state": "Uttarakhand",
+    "price_per_night": 9800,
+    "star_category": 5,
+    "rating": 4.9
+  },
+  {
+    "hotel_id": 133,
+    "hotel_name": "Mall Road Mountain Inn",
+    "city_id": 7,
+    "city_name": "Mussoorie",
+    "state": "Uttarakhand",
+    "price_per_night": 3000,
+    "star_category": 3,
+    "rating": 4.4
+  },
+  {
+    "hotel_id": 134,
+    "hotel_name": "Wildflower Hall Shimla (Oberoi)",
+    "city_id": 8,
+    "city_name": "Shimla",
+    "state": "Himachal Pradesh",
+    "price_per_night": 11500,
+    "star_category": 5,
+    "rating": 4.9
+  },
+  {
+    "hotel_id": 135,
+    "hotel_name": "Solang Valley Pine Lodge",
+    "city_id": 6,
+    "city_name": "Manali",
+    "state": "Himachal Pradesh",
+    "price_per_night": 3200,
+    "star_category": 4,
+    "rating": 4.5
+  },
+  {
+    "hotel_id": 136,
+    "hotel_name": "Ganga View Yoga Retreat",
+    "city_id": 9,
+    "city_name": "Rishikesh",
+    "state": "Uttarakhand",
+    "price_per_night": 2200,
+    "star_category": 3,
+    "rating": 4.6
+  },
+  {
+    "hotel_id": 137,
+    "hotel_name": "The Naini Retreat Heritage",
+    "city_id": 13,
+    "city_name": "Nainital",
+    "state": "Uttarakhand",
+    "price_per_night": 4500,
+    "star_category": 4,
+    "rating": 4.6
+  },
+  {
+    "hotel_id": 138,
+    "hotel_name": "Taj Ganj Heritage Inn",
+    "city_id": 5,
+    "city_name": "Agra",
+    "state": "Uttar Pradesh",
+    "price_per_night": 1900,
+    "star_category": 3,
+    "rating": 4.3
+  },
+  {
+    "hotel_id": 139,
+    "hotel_name": "The Oberoi Amarvilas (Taj View)",
+    "city_id": 5,
+    "city_name": "Agra",
+    "state": "Uttar Pradesh",
+    "price_per_night": 15000,
+    "star_category": 5,
+    "rating": 4.9
+  },
+  {
+    "hotel_id": 140,
+    "hotel_name": "BrijRama Palace Heritage",
+    "city_id": 10,
+    "city_name": "Varanasi",
+    "state": "Uttar Pradesh",
+    "price_per_night": 8400,
+    "star_category": 5,
+    "rating": 4.9
+  },
+  {
+    "hotel_id": 141,
+    "hotel_name": "Kashi Heritage Palace",
+    "city_id": 10,
+    "city_name": "Varanasi",
+    "state": "Uttar Pradesh",
+    "price_per_night": 2100,
+    "star_category": 3,
+    "rating": 4.5
+  },
+  {
+    "hotel_id": 142,
+    "hotel_name": "The Leela Palace Bengaluru",
+    "city_id": 27,
+    "city_name": "Bengaluru",
+    "state": "Karnataka",
+    "price_per_night": 8600,
+    "star_category": 5,
+    "rating": 4.9
+  },
+  {
+    "hotel_id": 143,
+    "hotel_name": "Lalitha Mahal Palace Hotel",
+    "city_id": 28,
+    "city_name": "Mysuru",
+    "state": "Karnataka",
+    "price_per_night": 4500,
+    "star_category": 4,
+    "rating": 4.6
+  },
+  {
+    "hotel_id": 144,
+    "hotel_name": "Taj Falaknuma Palace",
+    "city_id": 35,
+    "city_name": "Hyderabad",
+    "state": "Telangana",
+    "price_per_night": 16000,
+    "star_category": 5,
+    "rating": 4.9
+  },
+  {
+    "hotel_id": 145,
+    "hotel_name": "Brunton Boatyard Fort Kochi",
+    "city_id": 30,
+    "city_name": "Kochi",
+    "state": "Kerala",
+    "price_per_night": 6800,
+    "star_category": 5,
+    "rating": 4.8
+  },
+  {
+    "hotel_id": 146,
+    "hotel_name": "Windflower Resort & Spa Munnar",
+    "city_id": 31,
+    "city_name": "Munnar",
+    "state": "Kerala",
+    "price_per_night": 4600,
+    "star_category": 4,
+    "rating": 4.7
+  },
+  {
+    "hotel_id": 147,
+    "hotel_name": "The Oberoi Grand Kolkata",
+    "city_id": 48,
+    "city_name": "Kolkata",
+    "state": "West Bengal",
+    "price_per_night": 7200,
+    "star_category": 5,
+    "rating": 4.8
+  },
+  {
+    "hotel_id": 148,
+    "hotel_name": "Windamere Heritage Hotel",
+    "city_id": 49,
+    "city_name": "Darjeeling",
+    "state": "West Bengal",
+    "price_per_night": 5200,
+    "star_category": 4,
+    "rating": 4.7
+  },
+  {
+    "hotel_id": 149,
+    "hotel_name": "Mayfair Spa Resort Gangtok",
+    "city_id": 57,
+    "city_name": "Gangtok",
+    "state": "Sikkim",
+    "price_per_night": 6500,
+    "star_category": 5,
+    "rating": 4.8
+  },
+  {
+    "hotel_id": 150,
+    "hotel_name": "Ri Kynjai Lake Resort",
+    "city_id": 54,
+    "city_name": "Shillong",
+    "state": "Meghalaya",
+    "price_per_night": 5800,
+    "star_category": 4,
+    "rating": 4.7
+  },
+  {
+    "hotel_id": 151,
+    "hotel_name": "Dondrub Homestay & Resort",
+    "city_id": 50,
+    "city_name": "Tawang",
+    "state": "Arunachal Pradesh",
+    "price_per_night": 2900,
+    "star_category": 3,
+    "rating": 4.5
+  },
+  {
+    "hotel_id": 152,
+    "hotel_name": "Dorgabari Tea Estate Heritage",
+    "city_id": 52,
+    "city_name": "Kaziranga",
+    "state": "Assam",
+    "price_per_night": 3800,
+    "star_category": 4,
+    "rating": 4.6
+  },
+  {
+    "hotel_id": 153,
+    "hotel_name": "Hyatt Regency Amritsar",
+    "city_id": 59,
+    "city_name": "Amritsar",
+    "state": "Punjab",
+    "price_per_night": 4400,
+    "star_category": 5,
+    "rating": 4.7
+  },
+  {
+    "hotel_id": 154,
+    "hotel_name": "Royal Residency Bodh Gaya",
+    "city_id": 44,
+    "city_name": "Bodh Gaya",
+    "state": "Bihar",
+    "price_per_night": 3100,
+    "star_category": 3,
+    "rating": 4.4
+  },
+  {
+    "hotel_id": 155,
+    "hotel_name": "Mayfair Lagoon Resort",
+    "city_id": 46,
+    "city_name": "Bhubaneswar",
+    "state": "Odisha",
+    "price_per_night": 5200,
+    "star_category": 5,
+    "rating": 4.8
+  },
+  {
+    "hotel_id": 156,
+    "hotel_name": "Jehan Numa Palace Hotel",
+    "city_id": 39,
+    "city_name": "Bhopal",
+    "state": "Madhya Pradesh",
+    "price_per_night": 4600,
+    "star_category": 4,
+    "rating": 4.6
+  },
+  {
+    "hotel_id": 157,
+    "hotel_name": "The Gateway Hotel Pasumalai",
+    "city_id": 34,
+    "city_name": "Madurai",
+    "state": "Tamil Nadu",
+    "price_per_night": 4200,
+    "star_category": 4,
+    "rating": 4.6
+  },
+  {
+    "hotel_id": 158,
+    "hotel_name": "Savoy - IHCL SeleQtions",
+    "city_id": 33,
+    "city_name": "Ooty",
+    "state": "Tamil Nadu",
+    "price_per_night": 6800,
+    "star_category": 5,
+    "rating": 4.8
+  },
+  {
+    "hotel_id": 159,
+    "hotel_name": "Taj Coromandel Nungambakkam",
+    "city_id": 32,
+    "city_name": "Chennai",
+    "state": "Tamil Nadu",
+    "price_per_night": 7200,
+    "star_category": 5,
+    "rating": 4.8
+  },
+  {
+    "hotel_id": 160,
+    "hotel_name": "Novotel Varun Beach",
+    "city_id": 25,
+    "city_name": "Visakhapatnam",
+    "state": "Andhra Pradesh",
+    "price_per_night": 4900,
+    "star_category": 5,
+    "rating": 4.7
+  }
+];
+
+const DEFAULT_ROUTES = [
+  {
+    "route_id": 201,
+    "from_city_id": 14,
+    "to_city_id": 15,
+    "from_city": "Port Blair",
+    "to_city": "Havelock Island",
+    "transport_mode": "Ferry",
+    "fare_per_person": 1450,
+    "travel_time_min": 90,
+    "from_hub": "Phoenix Bay Jetty",
+    "to_hub": "Swaraj Dweep Jetty"
+  },
+  {
+    "route_id": 202,
+    "from_city_id": 15,
+    "to_city_id": 14,
+    "from_city": "Havelock Island",
+    "to_city": "Port Blair",
+    "transport_mode": "Ferry",
+    "fare_per_person": 1450,
+    "travel_time_min": 90,
+    "from_hub": "Swaraj Dweep Jetty",
+    "to_hub": "Phoenix Bay Jetty"
+  },
+  {
+    "route_id": 203,
+    "from_city_id": 11,
+    "to_city_id": 18,
+    "from_city": "Mumbai",
+    "to_city": "Alibaug",
+    "transport_mode": "Ferry",
+    "fare_per_person": 450,
+    "travel_time_min": 50,
+    "from_hub": "Gateway of India Jetty",
+    "to_hub": "Mandwa Ferry Terminal"
+  },
+  {
+    "route_id": 204,
+    "from_city_id": 18,
+    "to_city_id": 11,
+    "from_city": "Alibaug",
+    "to_city": "Mumbai",
+    "transport_mode": "Ferry",
+    "fare_per_person": 450,
+    "travel_time_min": 50,
+    "from_hub": "Mandwa Ferry Terminal",
+    "to_hub": "Gateway of India Jetty"
+  },
+  {
+    "route_id": 205,
+    "from_city_id": 30,
+    "to_city_id": 16,
+    "from_city": "Kochi",
+    "to_city": "Kavaratti",
+    "transport_mode": "Ferry",
+    "fare_per_person": 2200,
+    "travel_time_min": 840,
+    "from_hub": "Willingdon Island Wharf",
+    "to_hub": "Kavaratti Jetty"
+  },
+  {
+    "route_id": 206,
+    "from_city_id": 30,
+    "to_city_id": 17,
+    "from_city": "Kochi",
+    "to_city": "Bangaram Island",
+    "transport_mode": "Ferry",
+    "fare_per_person": 2500,
+    "travel_time_min": 900,
+    "from_hub": "Willingdon Island Wharf",
+    "to_hub": "Bangaram Lagoon Jetty"
+  },
+  {
+    "route_id": 1,
+    "from_city_id": 1,
+    "to_city_id": 2,
+    "from_city": "Delhi",
+    "to_city": "Jaipur",
+    "transport_mode": "Train",
+    "fare_per_person": 980,
+    "travel_time_min": 255,
+    "from_hub": "New Delhi Rly Stn",
+    "to_hub": "Jaipur Junction"
+  },
+  {
+    "route_id": 2,
+    "from_city_id": 1,
+    "to_city_id": 2,
+    "from_city": "Delhi",
+    "to_city": "Jaipur",
+    "transport_mode": "Flight",
+    "fare_per_person": 2800,
+    "travel_time_min": 55,
+    "from_hub": "IGI Airport T3",
+    "to_hub": "Jaipur Int Airport"
+  },
+  {
+    "route_id": 3,
+    "from_city_id": 1,
+    "to_city_id": 2,
+    "from_city": "Delhi",
+    "to_city": "Jaipur",
+    "transport_mode": "Bus",
+    "fare_per_person": 550,
+    "travel_time_min": 300,
+    "from_hub": "Bikaner House / ISBT",
+    "to_hub": "Sindhi Camp"
+  },
+  {
+    "route_id": 4,
+    "from_city_id": 1,
+    "to_city_id": 3,
+    "from_city": "Delhi",
+    "to_city": "Goa",
+    "transport_mode": "Flight",
+    "fare_per_person": 4200,
+    "travel_time_min": 150,
+    "from_hub": "IGI Airport T3",
+    "to_hub": "Dabolim / Mopa"
+  },
+  {
+    "route_id": 5,
+    "from_city_id": 1,
+    "to_city_id": 3,
+    "from_city": "Delhi",
+    "to_city": "Goa",
+    "transport_mode": "Train",
+    "fare_per_person": 1650,
+    "travel_time_min": 1320,
+    "from_hub": "Hazrat Nizamuddin",
+    "to_hub": "Madgaon Junction"
+  },
+  {
+    "route_id": 6,
+    "from_city_id": 1,
+    "to_city_id": 4,
+    "from_city": "Delhi",
+    "to_city": "Udaipur",
+    "transport_mode": "Flight",
+    "fare_per_person": 3900,
+    "travel_time_min": 80,
+    "from_hub": "IGI Airport T3",
+    "to_hub": "Maharana Pratap Airport"
+  },
+  {
+    "route_id": 7,
+    "from_city_id": 1,
+    "to_city_id": 4,
+    "from_city": "Delhi",
+    "to_city": "Udaipur",
+    "transport_mode": "Train",
+    "fare_per_person": 1350,
+    "travel_time_min": 735,
+    "from_hub": "Delhi Sarai Rohilla",
+    "to_hub": "Udaipur City"
+  },
+  {
+    "route_id": 8,
+    "from_city_id": 1,
+    "to_city_id": 7,
+    "from_city": "Delhi",
+    "to_city": "Mussoorie",
+    "transport_mode": "Train",
+    "fare_per_person": 1150,
+    "travel_time_min": 345,
+    "from_hub": "New Delhi Rly Stn",
+    "to_hub": "Dehradun Stn + Cab"
+  },
+  {
+    "route_id": 9,
+    "from_city_id": 1,
+    "to_city_id": 7,
+    "from_city": "Delhi",
+    "to_city": "Mussoorie",
+    "transport_mode": "Bus",
+    "fare_per_person": 700,
+    "travel_time_min": 450,
+    "from_hub": "ISBT Kashmiri Gate",
+    "to_hub": "Library Chowk"
+  },
+  {
+    "route_id": 10,
+    "from_city_id": 1,
+    "to_city_id": 6,
+    "from_city": "Delhi",
+    "to_city": "Manali",
+    "transport_mode": "Bus",
+    "fare_per_person": 1200,
+    "travel_time_min": 810,
+    "from_hub": "ISBT Kashmiri Gate",
+    "to_hub": "Manali Bus Stand"
+  },
+  {
+    "route_id": 11,
+    "from_city_id": 1,
+    "to_city_id": 5,
+    "from_city": "Delhi",
+    "to_city": "Agra",
+    "transport_mode": "Train",
+    "fare_per_person": 750,
+    "travel_time_min": 100,
+    "from_hub": "Hazrat Nizamuddin",
+    "to_hub": "Agra Cantt"
+  },
+  {
+    "route_id": 12,
+    "from_city_id": 1,
+    "to_city_id": 11,
+    "from_city": "Delhi",
+    "to_city": "Mumbai",
+    "transport_mode": "Flight",
+    "fare_per_person": 4900,
+    "travel_time_min": 130,
+    "from_hub": "IGI Airport T3",
+    "to_hub": "CSMI Airport T2"
+  },
+  {
+    "route_id": 13,
+    "from_city_id": 1,
+    "to_city_id": 14,
+    "from_city": "Delhi",
+    "to_city": "Port Blair",
+    "transport_mode": "Flight",
+    "fare_per_person": 7800,
+    "travel_time_min": 210,
+    "from_hub": "IGI Airport T3",
+    "to_hub": "Veer Savarkar Airport"
+  },
+  {
+    "route_id": 14,
+    "from_city_id": 1,
+    "to_city_id": 19,
+    "from_city": "Delhi",
+    "to_city": "Srinagar",
+    "transport_mode": "Flight",
+    "fare_per_person": 4800,
+    "travel_time_min": 85,
+    "from_hub": "IGI Airport T3",
+    "to_hub": "Sheikh ul-Alam Airport"
+  },
+  {
+    "route_id": 15,
+    "from_city_id": 1,
+    "to_city_id": 21,
+    "from_city": "Delhi",
+    "to_city": "Leh",
+    "transport_mode": "Flight",
+    "fare_per_person": 5600,
+    "travel_time_min": 80,
+    "from_hub": "IGI Airport T3",
+    "to_hub": "Kushok Bakula Rimpochee"
+  },
+  {
+    "route_id": 16,
+    "from_city_id": 1,
+    "to_city_id": 27,
+    "from_city": "Delhi",
+    "to_city": "Bengaluru",
+    "transport_mode": "Flight",
+    "fare_per_person": 5100,
+    "travel_time_min": 165,
+    "from_hub": "IGI Airport T3",
+    "to_hub": "Kempegowda Airport"
+  },
+  {
+    "route_id": 17,
+    "from_city_id": 1,
+    "to_city_id": 30,
+    "from_city": "Delhi",
+    "to_city": "Kochi",
+    "transport_mode": "Flight",
+    "fare_per_person": 5400,
+    "travel_time_min": 185,
+    "from_hub": "IGI Airport T3",
+    "to_hub": "Cochin Int Airport"
+  },
+  {
+    "route_id": 18,
+    "from_city_id": 1,
+    "to_city_id": 48,
+    "from_city": "Delhi",
+    "to_city": "Kolkata",
+    "transport_mode": "Flight",
+    "fare_per_person": 4600,
+    "travel_time_min": 135,
+    "from_hub": "IGI Airport T3",
+    "to_hub": "Netaji Subhash Chandra Bose Airport"
+  },
+  {
+    "route_id": 19,
+    "from_city_id": 11,
+    "to_city_id": 3,
+    "from_city": "Mumbai",
+    "to_city": "Goa",
+    "transport_mode": "Train",
+    "fare_per_person": 1250,
+    "travel_time_min": 520,
+    "from_hub": "CSMT Mumbai",
+    "to_hub": "Madgaon Junction"
+  },
+  {
+    "route_id": 20,
+    "from_city_id": 27,
+    "to_city_id": 30,
+    "from_city": "Bengaluru",
+    "to_city": "Kochi",
+    "transport_mode": "Flight",
+    "fare_per_person": 2600,
+    "travel_time_min": 65,
+    "from_hub": "Kempegowda Airport",
+    "to_hub": "Cochin Int Airport"
+  }
+];
+
+const DEFAULT_CUSTOMERS = [
+  {
+    "customer_id": 1,
+    "customer_name": "Aarav Sharma",
+    "email": "aarav.sharma@example.com",
+    "phone": "+91 98100 00001",
+    "home_city_id": 1,
+    "home_city": "Delhi",
+    "preferred_type": "Hill"
+  },
+  {
+    "customer_id": 2,
+    "customer_name": "Priya Verma",
+    "email": "priya.verma@example.com",
+    "phone": "+91 98100 00002",
+    "home_city_id": 2,
+    "home_city": "Jaipur",
+    "preferred_type": "Heritage"
+  },
+  {
+    "customer_id": 3,
+    "customer_name": "Rohan Gupta",
+    "email": "rohan.gupta@example.com",
+    "phone": "+91 98100 00003",
+    "home_city_id": 11,
+    "home_city": "Mumbai",
+    "preferred_type": "Beach"
+  },
+  {
+    "customer_id": 4,
+    "customer_name": "Ananya Singh",
+    "email": "ananya.singh@example.com",
+    "phone": "+91 98200 00004",
+    "home_city_id": 27,
+    "home_city": "Bengaluru",
+    "preferred_type": "Heritage"
+  },
+  {
+    "customer_id": 5,
+    "customer_name": "Karan Mehta",
+    "email": "karan.mehta@example.com",
+    "phone": "+91 98300 00005",
+    "home_city_id": 48,
+    "home_city": "Kolkata",
+    "preferred_type": "City"
+  },
+  {
+    "customer_id": 6,
+    "customer_name": "Sneha Iyer",
+    "email": "sneha.iyer@example.com",
+    "phone": "+91 98100 00006",
+    "home_city_id": 32,
+    "home_city": "Chennai",
+    "preferred_type": "Adventure"
+  },
+  {
+    "customer_id": 7,
+    "customer_name": "Vikram Rathore",
+    "email": "vikram.rathore@example.com",
+    "phone": "+91 98200 00007",
+    "home_city_id": 2,
+    "home_city": "Jaipur",
+    "preferred_type": "City"
+  },
+  {
+    "customer_id": 8,
+    "customer_name": "Neha Kapoor",
+    "email": "neha.kapoor@example.com",
+    "phone": "+91 98100 00008",
+    "home_city_id": 1,
+    "home_city": "Delhi",
+    "preferred_type": "Hill"
+  },
+  {
+    "customer_id": 9,
+    "customer_name": "Arjun Nair",
+    "email": "arjun.nair@example.com",
+    "phone": "+91 98300 00009",
+    "home_city_id": 30,
+    "home_city": "Kochi",
+    "preferred_type": "Beach"
+  },
+  {
+    "customer_id": 10,
+    "customer_name": "Pooja Joshi",
+    "email": "pooja.joshi@example.com",
+    "phone": "+91 98100 00010",
+    "home_city_id": 1,
+    "home_city": "Delhi",
+    "preferred_type": "Heritage"
+  }
+];
+
+const DEFAULT_CUSTOMER_LOGINS = [
+  {
+    "customer_id": 1,
+    "username": "aarav.sharma",
+    "password_demo": "Travel@123",
+    "password_hash": "e99a18c428cb38d5f260853678922e03",
+    "failed_attempts": 0,
+    "is_locked": false,
+    "last_login": "2026-11-20 14:30:00"
+  },
+  {
+    "customer_id": 2,
+    "username": "priya.verma",
+    "password_demo": "Travel@123",
+    "password_hash": "e99a18c428cb38d5f260853678922e03",
+    "failed_attempts": 0,
+    "is_locked": false,
+    "last_login": "2026-11-20 14:30:00"
+  },
+  {
+    "customer_id": 3,
+    "username": "rohan.gupta",
+    "password_demo": "Travel@123",
+    "password_hash": "e99a18c428cb38d5f260853678922e03",
+    "failed_attempts": 0,
+    "is_locked": false,
+    "last_login": "2026-11-20 14:30:00"
+  },
+  {
+    "customer_id": 4,
+    "username": "ananya.singh",
+    "password_demo": "Travel@123",
+    "password_hash": "e99a18c428cb38d5f260853678922e03",
+    "failed_attempts": 0,
+    "is_locked": false,
+    "last_login": "2026-11-20 14:30:00"
+  },
+  {
+    "customer_id": 5,
+    "username": "karan.mehta",
+    "password_demo": "Travel@123",
+    "password_hash": "e99a18c428cb38d5f260853678922e03",
+    "failed_attempts": 0,
+    "is_locked": false,
+    "last_login": "2026-11-20 14:30:00"
+  },
+  {
+    "customer_id": 6,
+    "username": "sneha.iyer",
+    "password_demo": "Travel@123",
+    "password_hash": "e99a18c428cb38d5f260853678922e03",
+    "failed_attempts": 0,
+    "is_locked": false,
+    "last_login": "2026-11-20 14:30:00"
+  },
+  {
+    "customer_id": 7,
+    "username": "vikram.rathore",
+    "password_demo": "Travel@123",
+    "password_hash": "e99a18c428cb38d5f260853678922e03",
+    "failed_attempts": 0,
+    "is_locked": false,
+    "last_login": "2026-11-20 14:30:00"
+  },
+  {
+    "customer_id": 8,
+    "username": "neha.kapoor",
+    "password_demo": "Travel@123",
+    "password_hash": "e99a18c428cb38d5f260853678922e03",
+    "failed_attempts": 0,
+    "is_locked": false,
+    "last_login": "2026-11-20 14:30:00"
+  },
+  {
+    "customer_id": 9,
+    "username": "arjun.nair",
+    "password_demo": "Travel@123",
+    "password_hash": "e99a18c428cb38d5f260853678922e03",
+    "failed_attempts": 0,
+    "is_locked": false,
+    "last_login": "2026-11-20 14:30:00"
+  },
+  {
+    "customer_id": 10,
+    "username": "pooja.joshi",
+    "password_demo": "Travel@123",
+    "password_hash": "e99a18c428cb38d5f260853678922e03",
+    "failed_attempts": 0,
+    "is_locked": false,
+    "last_login": "2026-11-20 14:30:00"
+  }
+];
+
+const DEFAULT_TRIPS = [
+  {
+    "trip_id": 101,
+    "customer_id": 1,
+    "customer_name": "Aarav Sharma",
+    "city_name": "Jaipur",
+    "state": "Rajasthan",
+    "dest_city_id": 2,
+    "start_date": "2026-12-15",
+    "end_date": "2026-12-18",
+    "num_travellers": 2,
+    "duration_nights": 3,
+    "num_rooms": 1,
+    "budget": 20720,
+    "status": "Confirmed"
+  },
+  {
+    "trip_id": 102,
+    "customer_id": 1,
+    "customer_name": "Aarav Sharma",
+    "city_name": "Port Blair",
+    "state": "Andaman and Nicobar Islands",
+    "dest_city_id": 14,
+    "start_date": "2027-01-20",
+    "end_date": "2027-01-25",
+    "num_travellers": 2,
+    "duration_nights": 5,
+    "num_rooms": 1,
+    "budget": 52400,
+    "status": "Planned"
+  },
+  {
+    "trip_id": 103,
+    "customer_id": 3,
+    "customer_name": "Rohan Gupta",
+    "city_name": "Alibaug",
+    "state": "Maharashtra",
+    "dest_city_id": 18,
+    "start_date": "2026-10-04",
+    "end_date": "2026-10-06",
+    "num_travellers": 4,
+    "duration_nights": 2,
+    "num_rooms": 2,
+    "budget": 24800,
+    "status": "Completed"
+  },
+  {
+    "trip_id": 104,
+    "customer_id": 2,
+    "customer_name": "Priya Verma",
+    "city_name": "Udaipur",
+    "state": "Rajasthan",
+    "dest_city_id": 4,
+    "start_date": "2026-11-01",
+    "end_date": "2026-11-04",
+    "num_travellers": 3,
+    "duration_nights": 3,
+    "num_rooms": 2,
+    "budget": 31200,
+    "status": "Completed"
+  },
+  {
+    "trip_id": 105,
+    "customer_id": 1,
+    "customer_name": "Aarav Sharma",
+    "city_name": "Mussoorie",
+    "state": "Uttarakhand",
+    "dest_city_id": 7,
+    "start_date": "2026-06-10",
+    "end_date": "2026-06-12",
+    "num_travellers": 3,
+    "duration_nights": 2,
+    "num_rooms": 2,
+    "budget": 23700,
+    "status": "Completed"
+  },
+  {
+    "trip_id": 106,
+    "customer_id": 4,
+    "customer_name": "Ananya Singh",
+    "city_name": "Manali",
+    "state": "Himachal Pradesh",
+    "dest_city_id": 6,
+    "start_date": "2026-08-15",
+    "end_date": "2026-08-19",
+    "num_travellers": 2,
+    "duration_nights": 4,
+    "num_rooms": 1,
+    "budget": 28500,
+    "status": "Cancelled"
+  }
+];
+
+const DEFAULT_PAYMENTS = [
+  {
+    "payment_id": 501,
+    "trip_id": 101,
+    "payment_type": "Full",
+    "amount": 20720,
+    "payment_status": "Completed",
+    "payment_date": "2026-11-20 10:15:00"
+  },
+  {
+    "payment_id": 502,
+    "trip_id": 102,
+    "payment_type": "Advance",
+    "amount": 13100,
+    "payment_status": "Completed",
+    "payment_date": "2026-11-24 16:40:00"
+  },
+  {
+    "payment_id": 503,
+    "trip_id": 103,
+    "payment_type": "Full",
+    "amount": 24800,
+    "payment_status": "Completed",
+    "payment_date": "2026-10-01 11:30:00"
+  },
+  {
+    "payment_id": 504,
+    "trip_id": 104,
+    "payment_type": "Full",
+    "amount": 31200,
+    "payment_status": "Completed",
+    "payment_date": "2026-10-28 09:20:00"
+  },
+  {
+    "payment_id": 505,
+    "trip_id": 105,
+    "payment_type": "Full",
+    "amount": 23700,
+    "payment_status": "Completed",
+    "payment_date": "2026-06-05 14:10:00"
+  },
+  {
+    "payment_id": 506,
+    "trip_id": 106,
+    "payment_type": "Advance",
+    "amount": 14250,
+    "payment_status": "Completed",
+    "payment_date": "2026-08-01 12:00:00"
+  },
+  {
+    "payment_id": 507,
+    "trip_id": 106,
+    "payment_type": "Refund",
+    "amount": 12825,
+    "payment_status": "Completed",
+    "payment_date": "2026-08-03 15:45:00"
+  }
+];
+
+const DEFAULT_REVIEWS = [
+  {
+    "review_id": 301,
+    "hotel_id": 101,
+    "customer_id": 1,
+    "rating": 5.0,
+    "review_text": "Exceptional stay with scenic view of Hawa Mahal. Courteous staff and grand Rajasthani thali!"
+  },
+  {
+    "review_id": 302,
+    "hotel_id": 115,
+    "customer_id": 3,
+    "rating": 4.8,
+    "review_text": "Easy ferry ride from Gateway of India directly to Mandwa, wonderful spa and coastal ambience."
+  },
+  {
+    "review_id": 303,
+    "hotel_id": 105,
+    "customer_id": 2,
+    "rating": 4.7,
+    "review_text": "Stunning sunset over Lake Pichola and peaceful heritage rooms."
+  },
+  {
+    "review_id": 304,
+    "hotel_id": 132,
+    "customer_id": 1,
+    "rating": 5.0,
+    "review_text": "Magnificent Himalayan panorama and top-tier luxury hospitality."
+  }
+];
+
+const DEFAULT_STATUS_LOGS = [
+  {
+    "log_id": 601,
+    "trip_id": 101,
+    "old_status": "Planned",
+    "new_status": "Confirmed",
+    "changed_by": "itadms_app",
+    "change_time": "2026-11-20 10:15:30"
+  },
+  {
+    "log_id": 602,
+    "trip_id": 102,
+    "old_status": "None",
+    "new_status": "Planned",
+    "changed_by": "itadms_app",
+    "change_time": "2026-11-24 16:40:12"
+  },
+  {
+    "log_id": 603,
+    "trip_id": 103,
+    "old_status": "Confirmed",
+    "new_status": "Completed",
+    "changed_by": "itadms_app",
+    "change_time": "2026-10-06 20:00:00"
+  },
+  {
+    "log_id": 604,
+    "trip_id": 104,
+    "old_status": "Confirmed",
+    "new_status": "Completed",
+    "changed_by": "itadms_app",
+    "change_time": "2026-11-04 18:30:00"
+  },
+  {
+    "log_id": 605,
+    "trip_id": 106,
+    "old_status": "Planned",
+    "new_status": "Cancelled",
+    "changed_by": "itadms_app",
+    "change_time": "2026-08-03 15:45:00"
+  }
+];
+
+const DEFAULT_ATTRACTIONS = [
+  {
+    "attraction_id": 1,
+    "city_id": 1,
+    "attraction_name": "Red Fort",
+    "category": "Heritage",
+    "entry_fee": 35
+  },
+  {
+    "attraction_id": 2,
+    "city_id": 1,
+    "attraction_name": "India Gate",
+    "category": "City",
+    "entry_fee": 0
+  },
+  {
+    "attraction_id": 3,
+    "city_id": 2,
+    "attraction_name": "Amber Fort",
+    "category": "Heritage",
+    "entry_fee": 100
+  },
+  {
+    "attraction_id": 4,
+    "city_id": 2,
+    "attraction_name": "Hawa Mahal",
+    "category": "Heritage",
+    "entry_fee": 50
+  },
+  {
+    "attraction_id": 5,
+    "city_id": 3,
+    "attraction_name": "Calangute Beach",
+    "category": "Beach",
+    "entry_fee": 0
+  },
+  {
+    "attraction_id": 6,
+    "city_id": 3,
+    "attraction_name": "Basilica of Bom Jesus",
+    "category": "Heritage",
+    "entry_fee": 0
+  },
+  {
+    "attraction_id": 7,
+    "city_id": 4,
+    "attraction_name": "City Palace Udaipur",
+    "category": "Heritage",
+    "entry_fee": 250
+  },
+  {
+    "attraction_id": 8,
+    "city_id": 5,
+    "attraction_name": "Taj Mahal",
+    "category": "Heritage",
+    "entry_fee": 50
+  },
+  {
+    "attraction_id": 9,
+    "city_id": 11,
+    "attraction_name": "Gateway of India",
+    "category": "City",
+    "entry_fee": 0
+  },
+  {
+    "attraction_id": 10,
+    "city_id": 14,
+    "attraction_name": "Cellular Jail National Memorial",
+    "category": "Heritage",
+    "entry_fee": 30
+  },
+  {
+    "attraction_id": 11,
+    "city_id": 15,
+    "attraction_name": "Radhanagar Beach (Beach No 7)",
+    "category": "Beach",
+    "entry_fee": 0
+  },
+  {
+    "attraction_id": 12,
+    "city_id": 18,
+    "attraction_name": "Kolaba Fort",
+    "category": "Heritage",
+    "entry_fee": 20
+  },
+  {
+    "attraction_id": 13,
+    "city_id": 19,
+    "attraction_name": "Dal Lake & Shikara",
+    "category": "Hill",
+    "entry_fee": 500
+  },
+  {
+    "attraction_id": 14,
+    "city_id": 21,
+    "attraction_name": "Pangong Tso & Monastery",
+    "category": "Adventure",
+    "entry_fee": 20
+  }
+];
+
+const DEFAULT_HUBS = [
+  {
+    "hub_id": 1,
+    "city_id": 1,
+    "hub_name": "Indira Gandhi International Airport (DEL)",
+    "hub_type": "Airport",
+    "hub_code": "DEL"
+  },
+  {
+    "hub_id": 2,
+    "city_id": 1,
+    "hub_name": "New Delhi Railway Station",
+    "hub_type": "Railway",
+    "hub_code": "NDLS"
+  },
+  {
+    "hub_id": 3,
+    "city_id": 2,
+    "hub_name": "Jaipur Junction Railway Station",
+    "hub_type": "Railway",
+    "hub_code": "JP"
+  },
+  {
+    "hub_id": 4,
+    "city_id": 11,
+    "hub_name": "Gateway of India Jetty",
+    "hub_type": "Ferry Jetty",
+    "hub_code": "GOI-J"
+  },
+  {
+    "hub_id": 5,
+    "city_id": 18,
+    "hub_name": "Mandwa Ferry Terminal",
+    "hub_type": "Ferry Jetty",
+    "hub_code": "MND-J"
+  },
+  {
+    "hub_id": 6,
+    "city_id": 14,
+    "hub_name": "Phoenix Bay Ferry Jetty",
+    "hub_type": "Ferry Jetty",
+    "hub_code": "PB-J"
+  },
+  {
+    "hub_id": 7,
+    "city_id": 15,
+    "hub_name": "Swaraj Dweep (Havelock) Jetty",
+    "hub_type": "Ferry Jetty",
+    "hub_code": "HD-J"
+  },
+  {
+    "hub_id": 8,
+    "city_id": 30,
+    "hub_name": "Willingdon Island Ferry Terminal",
+    "hub_type": "Ferry Jetty",
+    "hub_code": "WLF-J"
+  }
+];
+
+let STATES_LIST = [...DEFAULT_STATES];
+let CUSTOMERS_LIST = [...DEFAULT_CUSTOMERS];
+let ACTIVE_CUSTOMER = CUSTOMERS_LIST[0]; // Aarav Sharma
+let SELECTED_STATE_FILTER = 'ALL';
+let SELECTED_REGION_FILTER = 'ALL';
+let SELECTED_HOTEL_STATE_FILTER = 'ALL';
+let SELECTED_MODE = 'Train';
+
+// 16-Table Relational Data Stores (Active in In-Memory Engine)
+// ---------------------------------------------------------------------
+let TRIPS_STORE = [...DEFAULT_TRIPS];
+let PAYMENTS_STORE = [...DEFAULT_PAYMENTS];
+let REVIEWS_STORE = [...DEFAULT_REVIEWS];
+let STATUS_LOGS_STORE = [...DEFAULT_STATUS_LOGS];
+
+function getStoredTrips() {
+  try {
+    const s = localStorage.getItem('itadms_trips_data');
+    if (s) {
+      const parsed = JSON.parse(s);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (err) {}
+  return [...DEFAULT_TRIPS];
+}
+
+function persistLocalTrips(tripsArray) {
+  try {
+    localStorage.setItem('itadms_trips_data', JSON.stringify(tripsArray));
+  } catch (err) {}
+}
+
+let IS_OFFLINE = false;
+
+// ---------------------------------------------------------------------
+// Live Database Health & Status Check
+// ---------------------------------------------------------------------
+async function checkHealth() {
+  const pill = document.getElementById('liveDbStatus');
+  const txt = document.getElementById('dbStatusText');
+  try {
+    const res = await fetch(`${API}/api/health`, { signal: AbortSignal.timeout(400) });
+    const data = await res.json();
+    if (data.status === 'ok') {
+      pill.classList.remove('error');
+      pill.style.background = '#e0f2fe';
+      pill.style.color = '#0369a1';
+      pill.style.border = '1px solid #bae6fd';
+      txt.textContent = `MySQL 8.0: ${data.database || 'itadms'} (16 tables)`;
+      IS_OFFLINE = false;
+      return true;
+    } else {
+      throw new Error(data.message || 'Offline');
+    }
+  } catch (err) {
+    pill.classList.remove('error');
+    pill.style.background = '#e8f4ee';
+    pill.style.color = '#2d6a4f';
+    pill.style.border = '1px solid #b7e4c7';
+    txt.textContent = 'In-Memory 3NF DB (All 36 States & UTs)';
+    IS_OFFLINE = true;
+    return false;
+  }
+}
+
+// ---------------------------------------------------------------------
+// Load Data from Backend MySQL or Fallback to Relational Engine
+// ---------------------------------------------------------------------
+async function loadCities() {
+  try {
+    const res = await fetch(`${API}/api/cities`, { signal: AbortSignal.timeout(1200) });
+    if (!res.ok) throw new Error('API error');
+    const data = await res.json();
+    if (Array.isArray(data) && data.length > 0) {
+      CITIES = data;
+    } else {
+      throw new Error('Empty');
+    }
+  } catch (e) {
+    CITIES = DEFAULT_CITIES;
+  }
+  populateStateDropdowns();
+  renderDestinations();
+  populateCityDropdowns();
+}
+
+async function loadHotels() {
+  try {
+    const res = await fetch(`${API}/api/hotels`, { signal: AbortSignal.timeout(1200) });
+    if (!res.ok) throw new Error('API error');
+    const data = await res.json();
+    if (Array.isArray(data) && data.length > 0) {
+      HOTELS = data;
+    } else {
+      throw new Error('Empty');
+    }
+  } catch (e) {
+    HOTELS = DEFAULT_HOTELS;
+  }
+  renderHotels();
+}
+
+async function loadRoutes() {
+  try {
+    const res = await fetch(`${API}/api/routes`, { signal: AbortSignal.timeout(1200) });
+    if (!res.ok) throw new Error('API error');
+    const data = await res.json();
+    if (Array.isArray(data) && data.length > 0) {
+      ROUTES = data;
+    } else {
+      throw new Error('Empty');
+    }
+  } catch (e) {
+    ROUTES = DEFAULT_ROUTES;
+  }
+  renderRoutes();
+}
+
+async function loadTrips() {
+  try {
+    const res = await fetch(`${API}/api/trips`, { signal: AbortSignal.timeout(1200) });
+    if (!res.ok) throw new Error('API error');
+    const data = await res.json();
+    if (Array.isArray(data) && data.length > 0) {
+      TRIPS = data;
+    } else {
+      throw new Error('Empty');
+    }
+  } catch (e) {
+    TRIPS = getStoredTrips();
+  }
+  renderTrips();
+  const badge = document.getElementById('tripNavCount');
+  if (badge) badge.textContent = TRIPS.length;
+}
+
+function updateStatsFromLocal() {
+  const confirmed = TRIPS.filter(t => t.status === 'Confirmed' || t.status === 'Completed').length;
+  const totalSpend = TRIPS.reduce((sum, t) => sum + (parseFloat(t.budget) || 0), 0);
+  const avgDaily = CITIES.length > 0 ? Math.round(CITIES.reduce((sum, c) => sum + (c.avg_daily_expense || 0), 0) / CITIES.length) : 1500;
+
+  const tCount = document.getElementById('statTripsCount');
+  const cTrips = document.getElementById('statConfirmedTrips');
+  const tSpend = document.getElementById('statTotalSpend');
+  const cCount = document.getElementById('statCitiesCount');
+  const aDaily = document.getElementById('statAvgDaily');
+  const hCount = document.getElementById('statHotelsCount');
+
+  if (tCount) tCount.textContent = TRIPS.length;
+  if (cTrips) cTrips.textContent = confirmed;
+  if (tSpend) tSpend.textContent = formatRupee(totalSpend);
+  if (cCount) cCount.textContent = CITIES.length;
+  if (aDaily) aDaily.textContent = formatRupee(avgDaily);
+  if (hCount) hCount.textContent = HOTELS.length;
+}
+
+async function loadStats() {
+  if (IS_OFFLINE) {
+    updateStatsFromLocal();
+    return;
+  }
+  try {
+    const res = await fetch(`${API}/api/stats`, { signal: AbortSignal.timeout(1200) });
+    if (res.ok) {
+      const data = await res.json();
+      const tCount = document.getElementById('statTripsCount');
+      const cTrips = document.getElementById('statConfirmedTrips');
+      const tSpend = document.getElementById('statTotalSpend');
+      const cCount = document.getElementById('statCitiesCount');
+      const aDaily = document.getElementById('statAvgDaily');
+      const hCount = document.getElementById('statHotelsCount');
+
+      if (tCount) tCount.textContent = data.trips;
+      if (cTrips) cTrips.textContent = data.confirmedTrips;
+      if (tSpend) tSpend.textContent = formatRupee(data.totalSpend);
+      if (cCount) cCount.textContent = data.cities;
+      if (aDaily) aDaily.textContent = formatRupee(data.avgDaily);
+      if (hCount) hCount.textContent = data.hotels;
+      return;
+    }
+  } catch (e) {}
+  updateStatsFromLocal();
+}
+
+async function refreshAllData() {
+  const btn = document.getElementById('refreshAllBtn');
+  if (btn) btn.classList.add('loading');
+  await checkHealth();
+  await loadCities();
+  await loadHotels();
+  await loadRoutes();
+  await loadTrips();
+  await loadStats();
+  if (btn) btn.classList.remove('loading');
+  showToast('Live database state synchronized');
+}
+
+// ---------------------------------------------------------------------
+// State & Region Filters
+// ---------------------------------------------------------------------
+function populateStateDropdowns() {
+  const stateSel = document.getElementById('stateFilter');
+  const plannerStateSel = document.getElementById('plannerStateFilter');
+  const hotelStateSel = document.getElementById('hotelStateFilter');
+
+  const optionsHtml = '<option value="ALL">All 36 States &amp; Union Territories</option>' +
+    DEFAULT_STATES.map(s => `<option value="${escapeHtml(s.state_name)}">${s.is_ut ? '🏝️ ' : ''}${s.state_name} (${s.region})</option>`).join('');
+
+  if (stateSel) stateSel.innerHTML = optionsHtml;
+  if (plannerStateSel) plannerStateSel.innerHTML = '<option value="ALL">All States &amp; UTs</option>' + DEFAULT_STATES.map(s => `<option value="${escapeHtml(s.state_name)}">${s.state_name}</option>`).join('');
+  if (hotelStateSel) hotelStateSel.innerHTML = optionsHtml;
+}
+
+// ---------------------------------------------------------------------
+// Render Destinations with State & Region Filtering
+// ---------------------------------------------------------------------
+function renderDestinations() {
+  const grid = document.getElementById('destinationGrid');
+  const badge = document.getElementById('destinationCountBadge');
+  const heroCount = document.getElementById('heroDestinationCount');
+  if (!grid) return;
+
+  const cityList = CITIES.length ? CITIES : DEFAULT_CITIES;
+
+  // Filter by state and region
+  let filtered = cityList.filter(c => {
+    if (SELECTED_STATE_FILTER !== 'ALL' && c.state !== SELECTED_STATE_FILTER) return false;
+    if (SELECTED_REGION_FILTER !== 'ALL') {
+      const stateObj = DEFAULT_STATES.find(s => s.state_name === c.state);
+      if (SELECTED_REGION_FILTER === 'Islands') {
+        if (!stateObj || (stateObj.region !== 'Islands' && !stateObj.is_ut)) return false;
+      } else {
+        if (!stateObj || stateObj.region !== SELECTED_REGION_FILTER) return false;
+      }
+    }
+    return true;
+  });
+
+  if (badge) badge.textContent = `Showing ${filtered.length} of ${cityList.length} destinations`;
+  if (heroCount) heroCount.textContent = `${cityList.length} Destinations across 36 States & UTs`;
+
+  if (!filtered.length) {
+    grid.innerHTML = `
+      <div style="grid-column: 1 / -1; padding: 40px; text-align:center; background:#ffffff; border-radius:14px; border:1px solid #e2e8f0;">
+        <p style="color:#64748b; font-size:14px; margin-bottom:12px;">No destinations found matching "${SELECTED_STATE_FILTER}".</p>
+        <button class="outline-button" onclick="resetFilters()">Reset State &amp; Region Filters</button>
+      </div>
+    `;
+  } else {
+    grid.innerHTML = filtered.map((c) => {
+      const isSaved = SAVED.has(c.city_name);
+      const img = getCityImage(c.city_name, c.city_type);
+      const fb = getTypeFallback(c.city_type);
+      const stateObj = DEFAULT_STATES.find(s => s.state_name === c.state);
+      const isUt = stateObj ? stateObj.is_ut : false;
+
+      return `
+        <div class="destination-card" onclick="selectCityForPlan(${c.city_id})">
+          <img loading="lazy" decoding="async" src="${img}" alt="${c.city_name}" onerror="this.src='${fb}'" />
+          <div class="destination-overlay"></div>
+          <span class="destination-type-badge">${c.city_type}</span>
+          <button class="save-place ${isSaved ? 'saved' : ''}" onclick="event.stopPropagation(); toggleSave('${c.city_name}')" title="Save destination">
+            ${svgIcon('heart')}
+          </button>
+          <div class="destination-copy">
+            <small>${isUt ? '🏝️ ' : ''}${escapeHtml(c.state)} · ${c.attraction_count || 4} ATTRACTIONS</small>
+            <strong>${escapeHtml(c.city_name)}</strong>
+            <span>${formatRupee(c.avg_daily_expense)}/day avg</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  renderRecommendations();
+  renderSaved();
+}
+
+function renderRecommendations() {
+  const grid = document.getElementById('recommendationsGrid');
+  if (!grid) return;
+  const list = CITIES.length ? CITIES : DEFAULT_CITIES;
+  const pref = ACTIVE_CUSTOMER ? ACTIVE_CUSTOMER.preferred_type : 'Heritage';
+  const sorted = [...list].sort((a, b) => (a.city_type === pref ? -1 : 1) - (b.city_type === pref ? -1 : 1));
+
+  grid.innerHTML = sorted.slice(0, 16).map((c) => {
+    const img = getCityImage(c.city_name, c.city_type);
+    const fb = getTypeFallback(c.city_type);
+    const isMatch = c.city_type === pref;
+    return `
+      <div class="destination-card" onclick="selectCityForPlan(${c.city_id})">
+        <img loading="lazy" decoding="async" src="${img}" alt="${c.city_name}" onerror="this.src='${fb}'" />
+        <div class="destination-overlay"></div>
+        <span class="destination-type-badge">${isMatch ? '★ For You · ' : ''}${c.city_type}</span>
+        <button class="save-place ${SAVED.has(c.city_name) ? 'saved' : ''}" onclick="event.stopPropagation(); toggleSave('${c.city_name}')" title="Save destination">
+          ${svgIcon('heart')}
+        </button>
+        <div class="destination-copy">
+          <small>${escapeHtml(c.state)} · ${c.attraction_count || 4} ATTRACTIONS</small>
+          <strong>${escapeHtml(c.city_name)}</strong>
+          <span>${formatRupee(c.avg_daily_expense * 3)} / 3 days</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderSaved() {
+  const grid = document.getElementById('savedGrid');
+  const countEl = document.getElementById('savedNavCount');
+  if (countEl) countEl.textContent = SAVED.size;
+  if (!grid) return;
+
+  const list = CITIES.length ? CITIES : DEFAULT_CITIES;
+  const savedCities = list.filter((c) => SAVED.has(c.city_name));
+  if (!savedCities.length) {
+    grid.innerHTML = '<div class="panel" style="grid-column:1/-1;">No saved places yet. Click the heart icon on any destination card to bookmark it!</div>';
+    return;
+  }
+  grid.innerHTML = savedCities.map((c) => {
+    const img = getCityImage(c.city_name, c.city_type);
+    const fb = getTypeFallback(c.city_type);
+    return `
+      <div class="destination-card" onclick="selectCityForPlan(${c.city_id})">
+        <img loading="lazy" decoding="async" src="${img}" alt="${c.city_name}" onerror="this.src='${fb}'" />
+        <div class="destination-overlay"></div>
+        <span class="destination-type-badge">${c.city_type}</span>
+        <button class="save-place saved" onclick="event.stopPropagation(); toggleSave('${c.city_name}')">${svgIcon('heart')}</button>
+        <div class="destination-copy">
+          <small>${escapeHtml(c.state)}</small>
+          <strong>${escapeHtml(c.city_name)}</strong>
+          <span>${formatRupee(c.avg_daily_expense)}/day</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function resetFilters() {
+  SELECTED_STATE_FILTER = 'ALL';
+  SELECTED_REGION_FILTER = 'ALL';
+  const sel = document.getElementById('stateFilter');
+  if (sel) sel.value = 'ALL';
+  document.querySelectorAll('.region-pill').forEach(p => p.classList.toggle('active', p.dataset.region === 'ALL'));
+  renderDestinations();
+}
+
+function populateCityDropdowns() {
+  const quickSearch = document.getElementById('quickCitySearch');
+  const planTo = document.getElementById('planToCity');
+  const planFrom = document.getElementById('planFromCity');
+  const plannerState = document.getElementById('plannerStateFilter')?.value || 'ALL';
+  const list = CITIES.length ? CITIES : DEFAULT_CITIES;
+
+  if (quickSearch) {
+    quickSearch.innerHTML = '<option value="">Select a destination...</option>' +
+      list.map((c) => `<option value="${c.city_id}">${c.city_name} (${c.state} - ${c.city_type})</option>`).join('');
+  }
+
+  // Filter planTo by plannerState if selected
+  let destList = list;
+  if (plannerState !== 'ALL') {
+    destList = list.filter(c => c.state === plannerState);
+    if (!destList.length) destList = list;
+  }
+
+  if (planTo) {
+    const prevVal = planTo.value;
+    planTo.innerHTML = destList.map((c) => `<option value="${c.city_id}">${c.city_name} (${c.state}) - ${c.city_type}</option>`).join('');
+    if (prevVal && destList.some(c => String(c.city_id) === String(prevVal))) {
+      planTo.value = prevVal;
+    } else if (destList.length > 0) {
+      planTo.value = String(destList[0].city_id);
+    }
+  }
+
+  if (planFrom) {
+    planFrom.innerHTML = list.map((c) => `<option value="${c.city_id}">${c.city_name} (${c.state})</option>`).join('');
+    if (ACTIVE_CUSTOMER && ACTIVE_CUSTOMER.home_city_id) {
+      planFrom.value = String(ACTIVE_CUSTOMER.home_city_id);
+    } else {
+      planFrom.value = '1'; // Delhi
+    }
+  }
+}
+
+function selectCityForPlan(cityId) {
+  const planTo = document.getElementById('planToCity');
+  if (planTo) planTo.value = String(cityId);
+  goPage('planner');
+  updateTripEstimate();
+}
+
+function toggleSave(cityName) {
+  if (SAVED.has(cityName)) {
+    SAVED.delete(cityName);
+    showToast(`Removed ${cityName} from saved places`);
+  } else {
+    SAVED.add(cityName);
+    showToast(`Saved ${cityName} to your wishlist!`);
+  }
+  renderDestinations();
+}
+
+// ---------------------------------------------------------------------
+// Render Hotels & Routes with State Filters & Ferry Handling
+// ---------------------------------------------------------------------
+function renderHotels() {
+  const list = document.getElementById('propertyList');
+  if (!list) return;
+  const hotelList = HOTELS.length ? HOTELS : DEFAULT_HOTELS;
+
+  let filtered = hotelList;
+  if (SELECTED_HOTEL_STATE_FILTER !== 'ALL') {
+    filtered = hotelList.filter(h => h.state === SELECTED_HOTEL_STATE_FILTER);
+  }
+
+  if (!filtered.length) {
+    list.innerHTML = `<div class="panel" style="text-align:center; padding:30px; color:#64748b;">No hotels found in ${SELECTED_HOTEL_STATE_FILTER}.</div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map((h) => {
+    const img = getHotelImage(h);
+    return `
+      <div class="property-card">
+        <div class="property-photo">
+          <img loading="lazy" decoding="async" src="${img}" alt="${escapeHtml(h.hotel_name)}" onerror="this.src='assets/old-city-hotel.jpg'" />
+          <span class="property-type">${h.star_category}★ Tier</span>
+        </div>
+        <div class="property-info">
+          <small>${escapeHtml(h.city_name)}, ${escapeHtml(h.state)}</small>
+          <h3>${escapeHtml(h.hotel_name)}</h3>
+          <div class="property-location">${h.city_name} Center &amp; Hub Proximity</div>
+          <div class="property-amenities">
+            <span>Verified Stay</span> • <span>AC &amp; WiFi</span> • <span>Breakfast Included</span>
+          </div>
+        </div>
+        <div class="property-price">
+          <span class="rating">★ ${h.rating}</span>
+          <strong>${formatRupee(h.price_per_night)}</strong>
+          <small>per room/night</small>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+let SELECTED_ROUTE_MODE_FILTER = 'ALL';
+
+function renderRoutes() {
+  const list = document.getElementById('transportList');
+  const badge = document.getElementById('routeCountBadge');
+  if (!list) return;
+  const routeList = ROUTES.length ? ROUTES : DEFAULT_ROUTES;
+  const filtered = SELECTED_ROUTE_MODE_FILTER === 'ALL'
+    ? routeList
+    : routeList.filter(r => r.transport_mode === SELECTED_ROUTE_MODE_FILTER);
+
+  if (badge) badge.textContent = `Showing ${filtered.length} direct routes`;
+
+  if (!filtered.length) {
+    list.innerHTML = `<div class="panel" style="text-align:center; padding:30px; color:#64748b;">No ${SELECTED_ROUTE_MODE_FILTER} routes found.</div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map((r) => {
+    const hours = Math.floor(r.travel_time_min / 60);
+    const mins = r.travel_time_min % 60;
+    const durStr = hours > 0 ? `${hours}h ${mins}m` : `${mins}m`;
+    const isFerry = r.transport_mode === 'Ferry';
+    const isFlight = r.transport_mode === 'Flight';
+    const isTrain = r.transport_mode === 'Train';
+    const iconHtml = isFerry
+      ? '⛴️'
+      : (isFlight ? svgIcon('plane') : (isTrain ? '🚆' : '🚌'));
+
+    return `
+      <div class="transport-card">
+        <div class="transport-brand">
+          <div class="transport-mode-icon" style="${isFerry ? 'background:#e0f2fe; color:#0369a1; font-size:16px;' : 'font-size:16px;'}">
+            ${iconHtml}
+          </div>
+          <div>
+            <b>${r.transport_mode} ${isFerry ? '<span class="ferry-badge">Waterways</span>' : ''}</b>
+            <small>Direct Scheduled Route</small>
+          </div>
+        </div>
+        <div class="transport-route">
+          <div>
+            <b>${escapeHtml(r.from_city)}</b>
+            <small style="display:block; color:#7e8d9b; font-size:10px;">${escapeHtml(r.from_hub)}</small>
+          </div>
+          <div class="route-line">
+            <small>${durStr}</small>
+          </div>
+          <div>
+            <b>${escapeHtml(r.to_city)}</b>
+            <small style="display:block; color:#7e8d9b; font-size:10px;">${escapeHtml(r.to_hub)}</small>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <b style="font-size:15px; color:var(--navy);">${formatRupee(r.fare_per_person)}</b>
+          <small style="color:#92a4b5; display:block;">per traveler</small>
+        </div>
+        <button class="outline-button" onclick="selectCityForPlan(${r.to_city_id || 2})">Book Route →</button>
+      </div>
+    `;
+  }).join('');
+}
+
+// ---------------------------------------------------------------------
+// Render Trips, Cancellation & Refund Policy (Section 5 Report)
+// ---------------------------------------------------------------------
+function renderTrips() {
+  const list = document.getElementById('tripsList');
+  const dList = document.getElementById('dashboardRecentTrips');
+  if (!list) return;
+
+  const currentTrips = TRIPS.length ? TRIPS : getStoredTrips();
+
+  if (!currentTrips.length) {
+    list.innerHTML = '<div class="panel">No trips found in database. Create your first trip from the Plan a Trip tab!</div>';
+    if (dList) dList.innerHTML = '<div class="panel">No trips yet.</div>';
+    return;
+  }
+
+  const html = currentTrips.map((t) => {
+    const img = getCityImage(t.city_name);
+    const sDate = t.start_date ? t.start_date.split('T')[0] : '2026-12-10';
+    const eDate = t.end_date ? t.end_date.split('T')[0] : '2026-12-14';
+    const statusClass = (t.status || 'planned').toLowerCase();
+    const canCancel = t.status === 'Confirmed' || t.status === 'Planned';
+    const rooms = t.num_rooms || Math.max(1, Math.ceil((t.num_travellers || 2) / 2));
+
+    return `
+      <div class="trip-card">
+        <div class="trip-card-photo">
+          <img loading="lazy" decoding="async" src="${img}" alt="${t.city_name}" onerror="this.src='${FALLBACK_IMAGE}'" />
+        </div>
+        <div class="trip-card-body">
+          <span class="trip-card-kicker">TRIP #${t.trip_id} · ${escapeHtml(t.state)}</span>
+          <h3>${escapeHtml(t.city_name)} Itinerary</h3>
+          <p>${sDate} to ${eDate} · ${t.duration_nights || 3} nights · Traveler: <b>${escapeHtml(t.customer_name || 'Aarav Sharma')}</b></p>
+          <div class="trip-meta">
+            <span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:14px; height:14px; display:inline-flex;">${svgIcon('users')}</span> ${t.num_travellers} Travelers</span>
+            <span class="room-badge">🛏️ ${rooms} Room${rooms > 1 ? 's' : ''}</span>
+            <span><span class="status-pill ${statusClass}">${t.status}</span></span>
+          </div>
+        </div>
+        <div class="trip-card-side">
+          <div>
+            <b>${formatRupee(t.budget)}</b>
+            <small style="display:block; color:#95a2b1;">Booked Total</small>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px; min-width:130px;">
+            ${canCancel ? `
+              <button class="outline-button" style="color:#dc2626; border-color:#fca5a5; font-size:11px;" onclick="openCancelTripModal(${t.trip_id})">
+                Cancel Trip
+              </button>
+            ` : ''}
+            <button class="outline-button" style="font-size:11px;" onclick="toggleTripStatus(${t.trip_id}, '${t.status}')">
+              ${t.status === 'Planned' ? 'Confirm Booking' : (t.status === 'Confirmed' ? 'Mark Completed' : (t.status === 'Cancelled' ? 'Re-Plan' : 'View'))}
+            </button>
+            <button class="outline-button" style="color:#64748b; font-size:10px; padding:2px 6px;" onclick="deleteTrip(${t.trip_id})">
+              Delete Record
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  list.innerHTML = html;
+  if (dList) dList.innerHTML = currentTrips.slice(0, 3).map((t) => {
+    const img = getCityImage(t.city_name);
+    return `
+      <div class="trip-card" style="padding:8px;">
+        <div class="trip-card-photo" style="height:90px; width:120px;">
+          <img loading="lazy" decoding="async" src="${img}" alt="${t.city_name}" onerror="this.src='${FALLBACK_IMAGE}'" />
+        </div>
+        <div class="trip-card-body">
+          <span class="trip-card-kicker">#${t.trip_id} · ${t.city_name}</span>
+          <h3 style="font-size:14px; margin:2px 0;">${t.status} Trip</h3>
+          <p style="margin:0;">${t.num_travellers} pax · ${formatRupee(t.budget)}</p>
+        </div>
+        <button class="outline-button" onclick="goPage('trips')">View →</button>
+      </div>
+    `;
+  }).join('');
+}
+
+// ---------------------------------------------------------------------
+// Cancellation Modal & Refund Calculation (Report Section 5)
+// ---------------------------------------------------------------------
+function openCancelTripModal(tripId) {
+  const trip = TRIPS.find(t => t.trip_id === tripId);
+  if (!trip) return;
+
+  const today = new Date();
+  const tripStart = new Date(trip.start_date || '2026-12-15');
+  const diffTime = tripStart - today;
+  const daysBefore = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+  let refundPercent = 0;
+  if (daysBefore > 14) {
+    refundPercent = 90;
+  } else if (daysBefore >= 7) {
+    refundPercent = 50;
+  } else {
+    refundPercent = 0;
+  }
+
+  const refundAmount = Math.round((trip.budget * refundPercent) / 100);
+
+  const modalBody = document.getElementById('modalBody');
+  modalBody.innerHTML = `
+    <div style="padding:10px 4px;">
+      <h2 style="font-size:18px; color:#0f172a; margin-bottom:6px;">Cancel Trip #${trip.trip_id} (${escapeHtml(trip.city_name)})</h2>
+      <p style="font-size:12px; color:#64748b; margin-bottom:14px;">
+        Departure Date: <b>${trip.start_date}</b> (${daysBefore > 0 ? `${daysBefore} days from today` : 'Immediate departure'}).
+      </p>
+
+      <div class="refund-policy-box">
+        <b style="font-size:12px; color:#1e293b;">ITADMS Refund Rules (Project Policy):</b>
+        <div class="refund-tier-grid">
+          <div class="refund-tier ${refundPercent === 90 ? 'highlight' : ''}">
+            <span class="refund-tier-percent">90%</span>
+            <span>&gt; 14 days before</span>
+          </div>
+          <div class="refund-tier ${refundPercent === 50 ? 'highlight' : ''}">
+            <span class="refund-tier-percent">50%</span>
+            <span>7 to 14 days before</span>
+          </div>
+          <div class="refund-tier ${refundPercent === 0 ? 'highlight' : ''}">
+            <span class="refund-tier-percent">0%</span>
+            <span>&lt; 7 days before</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:14px; margin-bottom:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:13px; color:#166534; font-weight:600;">Refund Eligible:</span>
+          <strong style="font-size:20px; color:#15803d;">${formatRupee(refundAmount)} (${refundPercent}%)</strong>
+        </div>
+        <small style="font-size:10px; color:#166534; display:block; margin-top:4px;">
+          Original booked budget: ${formatRupee(trip.budget)}. Refund transaction will be logged in MySQL <code>Payment</code> and <code>Trip_Status_Log</code>.
+        </small>
+      </div>
+
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="outline-button" onclick="closeModal()">Keep Trip</button>
+        <button class="primary-button" style="background:#dc2626; border-color:#dc2626;" onclick="confirmCancelTrip(${trip.trip_id}, ${refundAmount})">
+          Confirm Cancellation &amp; Process Refund
+        </button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('modalOverlay').hidden = false;
+}
+
+async function confirmCancelTrip(tripId, refundAmount) {
+  const trip = TRIPS.find(t => t.trip_id === tripId);
+  if (!trip) return;
+
+  const oldStatus = trip.status;
+  trip.status = 'Cancelled';
+  persistLocalTrips(TRIPS);
+
+  // Add refund entry in PAYMENTS_STORE
+  const newPayId = PAYMENTS_STORE.length > 0 ? Math.max(...PAYMENTS_STORE.map(p => p.payment_id)) + 1 : 501;
+  PAYMENTS_STORE.push({
+    payment_id: newPayId,
+    trip_id: tripId,
+    payment_type: 'Refund',
+    amount: refundAmount,
+    payment_status: 'Completed',
+    payment_date: new Date().toISOString().replace('T', ' ').slice(0, 19)
+  });
+
+  // Add audit log entry in STATUS_LOGS_STORE
+  const newLogId = STATUS_LOGS_STORE.length > 0 ? Math.max(...STATUS_LOGS_STORE.map(l => l.log_id)) + 1 : 601;
+  STATUS_LOGS_STORE.push({
+    log_id: newLogId,
+    trip_id: tripId,
+    old_status: oldStatus,
+    new_status: 'Cancelled',
+    changed_by: 'itadms_app',
+    change_time: new Date().toISOString().replace('T', ' ').slice(0, 19)
+  });
+
+  closeModal();
+  showToast(`Trip #${tripId} cancelled. Refund of ${formatRupee(refundAmount)} processed!`);
+  renderTrips();
+  updateStatsFromLocal();
+}
+
+async function toggleTripStatus(tripId, currentStatus) {
+  const nextStatus = currentStatus === 'Planned' ? 'Confirmed' : (currentStatus === 'Confirmed' ? 'Completed' : 'Planned');
+
+  const t = TRIPS.find((item) => item.trip_id === tripId);
+  if (t) {
+    const oldStatus = t.status;
+    t.status = nextStatus;
+    persistLocalTrips(TRIPS);
+
+    // Audit log
+    const newLogId = STATUS_LOGS_STORE.length > 0 ? Math.max(...STATUS_LOGS_STORE.map(l => l.log_id)) + 1 : 601;
+    STATUS_LOGS_STORE.push({
+      log_id: newLogId,
+      trip_id: tripId,
+      old_status: oldStatus,
+      new_status: nextStatus,
+      changed_by: 'itadms_app',
+      change_time: new Date().toISOString().replace('T', ' ').slice(0, 19)
+    });
+
+    showToast(`Trip #${tripId} updated to ${nextStatus}!`);
+    renderTrips();
+    updateStatsFromLocal();
+  }
+}
+
+async function deleteTrip(tripId) {
+  if (!confirm(`Are you sure you want to delete Trip #${tripId} from database?`)) return;
+
+  TRIPS = TRIPS.filter((t) => t.trip_id !== tripId);
+  persistLocalTrips(TRIPS);
+  showToast(`Trip #${tripId} deleted from database`);
+  renderTrips();
+  updateStatsFromLocal();
+}
+
+// ---------------------------------------------------------------------
+// Customer Profile Switcher Modal (Section 5 Report)
+// ---------------------------------------------------------------------
+function openCustomerSwitcherModal() {
+  const modalBody = document.getElementById('modalBody');
+  modalBody.innerHTML = `
+    <div style="padding:10px 4px;">
+      <h2 style="font-size:18px; color:#0f172a; margin-bottom:4px;">Switch Active Customer Profile</h2>
+      <p style="font-size:12px; color:#64748b; margin-bottom:14px;">
+        Choose a registered customer account. Home city and preferences will automatically sync.
+      </p>
+
+      <div class="customer-switcher-grid">
+        ${CUSTOMERS_LIST.map(c => {
+          const initials = c.customer_name.split(' ').map(n => n[0]).join('');
+          const isActive = c.customer_id === ACTIVE_CUSTOMER.customer_id;
+          return `
+            <button class="customer-card-select ${isActive ? 'active' : ''}" onclick="selectCustomerProfile(${c.customer_id})">
+              <span class="customer-avatar-badge">${initials}</span>
+              <div class="customer-info-meta">
+                <strong>${escapeHtml(c.customer_name)} ${isActive ? '✓' : ''}</strong>
+                <small>${escapeHtml(c.email)} · ${c.phone}</small>
+                <span>Home: ${c.home_city} · Pref: ${c.preferred_type}</span>
+              </div>
+            </button>
+          `;
+        }).join('')}
+      </div>
+
+      <div style="margin-top:16px; padding:12px; background:#f8fafc; border-radius:10px; border:1px solid #e2e8f0; font-size:11px; color:#64748b;">
+        🔑 <b>Demo Account Credentials:</b> Every demo customer account has password <code>Travel@123</code> (Salted SHA-256 in <code>Customer_Login</code> table).
+      </div>
+    </div>
+  `;
+  document.getElementById('modalOverlay').hidden = false;
+}
+
+function selectCustomerProfile(customerId) {
+  const c = CUSTOMERS_LIST.find(cust => cust.customer_id === customerId);
+  if (!c) return;
+
+  ACTIVE_CUSTOMER = c;
+  const initials = c.customer_name.split(' ').map(n => n[0]).join('');
+
+  // Update sidebar button
+  const pBtn = document.getElementById('profileButton');
+  if (pBtn) {
+    pBtn.innerHTML = `
+      <span class="avatar">${initials}</span>
+      <span class="profile-copy">
+        <b>${escapeHtml(c.customer_name)}</b>
+        <small>Customer #${c.customer_id} (${c.home_city})</small>
+      </span>
+      <span class="profile-more">•••</span>
+    `;
+  }
+
+  // Update departure cities in planner and discover
+  const planFrom = document.getElementById('planFromCity');
+  if (planFrom) planFrom.value = String(c.home_city_id);
+
+  const quickFrom = document.getElementById('quickFromCity');
+  if (quickFrom && quickFrom.querySelector(`option[value="${c.home_city_id}"]`)) {
+    quickFrom.value = String(c.home_city_id);
+  }
+
+  closeModal();
+  showToast(`Switched active profile to ${c.customer_name} (${c.home_city})`);
+  renderTrips();
+}
+
+// ---------------------------------------------------------------------
+// Trip Estimator with Rooms & Group Size Calculation (Report Section 5)
+// ---------------------------------------------------------------------
+async function updateTripEstimate() {
+  const from = parseInt(document.getElementById('planFromCity')?.value || '1', 10);
+  const to = parseInt(document.getElementById('planToCity')?.value || '2', 10);
+  const travellers = parseInt(document.getElementById('planTravellers')?.value || '2', 10);
+  const nights = parseInt(document.getElementById('planNights')?.value || '3', 10);
+
+  // Group size & room calculation: 2 people per room (Report Section 5)
+  const numRooms = Math.max(1, Math.ceil(travellers / 2));
+  const roomsEl = document.getElementById('breakdownRooms');
+  if (roomsEl) {
+    roomsEl.textContent = `${numRooms} Room${numRooms > 1 ? 's' : ''} (${travellers} Guest${travellers > 1 ? 's' : ''})`;
+  }
+
+  if (from === to) {
+    document.getElementById('breakdownTotal').textContent = 'Select different cities';
+    return;
+  }
+
+  const routesList = ROUTES.length ? ROUTES : DEFAULT_ROUTES;
+  const hotelList = HOTELS.length ? HOTELS : DEFAULT_HOTELS;
+  const cityList = CITIES.length ? CITIES : DEFAULT_CITIES;
+
+  // Match route with preferred mode if available
+  let matchedRoute = routesList.find(r => 
+    ((r.from_city_id === from && r.to_city_id === to) || (r.to_city_id === to)) &&
+    (SELECTED_MODE ? r.transport_mode.toLowerCase() === SELECTED_MODE.toLowerCase() : true)
+  );
+  if (!matchedRoute) {
+    matchedRoute = routesList.find(r => (r.from_city_id === from && r.to_city_id === to) || (r.to_city_id === to)) || routesList[0];
+  }
+
+  const matchedHotel = hotelList.find(h => h.city_id === to) || hotelList[0];
+  const matchedCity = cityList.find(c => c.city_id === to) || cityList[0];
+
+  const transitFare = matchedRoute ? matchedRoute.fare_per_person : 980;
+  const transport = transitFare * 2 * travellers; // Round trip
+  const hotelCost = (matchedHotel ? matchedHotel.price_per_night : 2800) * nights * numRooms; // Charged per room
+  const daily = (matchedCity ? matchedCity.avg_daily_expense : 1500) * (nights + 1) * travellers;
+  const total = transport + hotelCost + daily;
+
+  document.getElementById('breakdownTotal').textContent = formatRupee(total);
+  document.getElementById('breakdownSummaryTotal').textContent = formatRupee(total);
+  document.getElementById('breakdownTransport').textContent = `${formatRupee(transport)} (${matchedRoute ? matchedRoute.transport_mode : 'Transit'})`;
+  document.getElementById('breakdownHotel').textContent = `${formatRupee(hotelCost)} (${numRooms} room${numRooms > 1 ? 's' : ''})`;
+  document.getElementById('breakdownDaily').textContent = formatRupee(daily);
+  document.getElementById('planBudget').value = total;
+}
+
+async function savePlannedTrip() {
+  const toCityId = parseInt(document.getElementById('planToCity').value, 10);
+  const travellers = parseInt(document.getElementById('planTravellers').value, 10) || 2;
+  const nights = parseInt(document.getElementById('planNights').value, 10) || 3;
+  const sDate = document.getElementById('planStartDate').value || new Date().toISOString().split('T')[0];
+  const eDate = document.getElementById('planEndDate').value || new Date(Date.now() + 86400000 * 3).toISOString().split('T')[0];
+  const budget = parseFloat(document.getElementById('planBudget').value) || 18000;
+
+  const cityList = CITIES.length ? CITIES : DEFAULT_CITIES;
+  const destCity = cityList.find(c => c.city_id === toCityId) || cityList[0];
+  const numRooms = Math.max(1, Math.ceil(travellers / 2));
+
+  // Local In-Memory Trip Confirmation & Persistence
+  const newTripId = TRIPS.length > 0 ? Math.max(...TRIPS.map(t => t.trip_id)) + 1 : 101;
+  const newTrip = {
+    trip_id: newTripId,
+    customer_id: ACTIVE_CUSTOMER ? ACTIVE_CUSTOMER.customer_id : 1,
+    customer_name: ACTIVE_CUSTOMER ? ACTIVE_CUSTOMER.customer_name : 'Aarav Sharma',
+    city_name: destCity.city_name,
+    state: destCity.state,
+    dest_city_id: toCityId,
+    start_date: sDate,
+    end_date: eDate,
+    num_travellers: travellers,
+    num_rooms: numRooms,
+    duration_nights: nights,
+    budget: budget,
+    status: 'Confirmed'
+  };
+
+  TRIPS.unshift(newTrip);
+  persistLocalTrips(TRIPS);
+
+  // Add initial Payment row
+  const newPayId = PAYMENTS_STORE.length > 0 ? Math.max(...PAYMENTS_STORE.map(p => p.payment_id)) + 1 : 501;
+  PAYMENTS_STORE.push({
+    payment_id: newPayId,
+    trip_id: newTripId,
+    payment_type: 'Full',
+    amount: budget,
+    payment_status: 'Completed',
+    payment_date: new Date().toISOString().replace('T', ' ').slice(0, 19)
+  });
+
+  // Add Status Log row
+  const newLogId = STATUS_LOGS_STORE.length > 0 ? Math.max(...STATUS_LOGS_STORE.map(l => l.log_id)) + 1 : 601;
+  STATUS_LOGS_STORE.push({
+    log_id: newLogId,
+    trip_id: newTripId,
+    old_status: 'None',
+    new_status: 'Confirmed',
+    changed_by: 'itadms_app',
+    change_time: new Date().toISOString().replace('T', ' ').slice(0, 19)
+  });
+
+  showToast(`🎉 Trip #${newTrip.trip_id} to ${newTrip.city_name} confirmed (${numRooms} room${numRooms > 1 ? 's' : ''})!`);
+  renderTrips();
+  updateStatsFromLocal();
+  goPage('trips');
+}
+
+// ---------------------------------------------------------------------
+// SQL Studio & In-Memory Relational Engine covering all 16 Tables
+// ---------------------------------------------------------------------
+function executeLocalSql(rawSql) {
+  const sql = rawSql.trim().replace(/;+\s*$/, '');
+  
+  if (sql.toUpperCase() === 'SHOW TABLES') {
+    const tableNames = [
+      'State', 'City', 'Customer', 'Customer_Login', 'Attraction', 'Transport_Hub',
+      'Route', 'Hotel', 'Hotel_Hub_Distance', 'Trip', 'Trip_Transport', 'Trip_Stay',
+      'Trip_Expense', 'Payment', 'Review', 'Trip_Status_Log'
+    ];
+    return {
+      type: 'SELECT',
+      rows: tableNames.map(t => ({ Tables_in_itadms: t, Engine: 'InnoDB', Form: '3NF' })),
+      columns: ['Tables_in_itadms', 'Engine', 'Form'],
+      mutated: false
+    };
+  }
+
+  const match = sql.match(/^\s*(SELECT|INSERT|UPDATE|DELETE)\b/i);
+  if (!match) throw new Error('Supported statements: SELECT, INSERT, UPDATE, DELETE, SHOW TABLES');
+  const cmd = match[1].toUpperCase();
+
+  const parseVal = (v) => {
+    const s = v.trim();
+    if ((s.startsWith("'") && s.endsWith("'")) || (s.startsWith('"') && s.endsWith('"'))) return s.slice(1, -1);
+    if (!isNaN(Number(s))) return Number(s);
+    return s;
+  };
+
+  const evalWhere = (row, whereStr) => {
+    if (!whereStr || !whereStr.trim()) return true;
+    const parts = whereStr.split(/\s+AND\s+/i);
+    return parts.every((p) => {
+      const m = p.trim().match(/^([a-zA-Z0-9_]+)\s*(=|!=|<=|>=|<|>|LIKE)\s*(.+)$/i);
+      if (!m) return true;
+      const [, col, op, rawV] = m;
+      const val = parseVal(rawV);
+      const rowVal = row[col];
+      if (rowVal === undefined) return false;
+      if (op === '=') return String(rowVal).toLowerCase() === String(val).toLowerCase();
+      if (op === '!=') return String(rowVal).toLowerCase() !== String(val).toLowerCase();
+      if (op === '<') return Number(rowVal) < Number(val);
+      if (op === '<=') return Number(rowVal) <= Number(val);
+      if (op === '>') return Number(rowVal) > Number(val);
+      if (op === '>=') return Number(rowVal) >= Number(val);
+      if (op.toUpperCase() === 'LIKE') {
+        const pattern = String(val).replace(/%/g, '.*');
+        return new RegExp(`^${pattern}$`, 'i').test(String(rowVal));
+      }
+      return true;
+    });
+  };
+
+  const getTableData = (targetTable) => {
+    const t = targetTable.toLowerCase();
+    if (t === 'state' || t === 'states') return [...DEFAULT_STATES];
+    if (t === 'city' || t === 'cities') return [...CITIES];
+    if (t === 'hotel' || t === 'hotels') return [...HOTELS];
+    if (t === 'route' || t === 'routes' || t === 'transport_routes') return [...ROUTES];
+    if (t === 'customer' || t === 'customers') return [...CUSTOMERS_LIST];
+    if (t === 'customer_login' || t === 'customer_logins') return [...DEFAULT_CUSTOMER_LOGINS];
+    if (t === 'attraction' || t === 'attractions') return [...DEFAULT_ATTRACTIONS];
+    if (t === 'transport_hub' || t === 'transport_hubs' || t === 'hubs') return [...DEFAULT_HUBS];
+    if (t === 'trip' || t === 'trips') return [...TRIPS];
+    if (t === 'payment' || t === 'payments') return [...PAYMENTS_STORE];
+    if (t === 'review' || t === 'reviews') return [...REVIEWS_STORE];
+    if (t === 'trip_status_log' || t === 'trip_status_logs' || t === 'status_logs') return [...STATUS_LOGS_STORE];
+    if (t === 'trip_transport') return [
+      { trip_id: 101, route_id: 1, seats_booked: 2, total_fare: 1960 },
+      { trip_id: 102, route_id: 13, seats_booked: 2, total_fare: 15600 },
+      { trip_id: 103, route_id: 203, seats_booked: 4, total_fare: 1800 }
+    ];
+    if (t === 'trip_stay') return [
+      { trip_id: 101, hotel_id: 101, check_in_date: '2026-12-15', check_out_date: '2026-12-18', num_rooms: 1, stay_cost: 8400 },
+      { trip_id: 102, hotel_id: 117, check_in_date: '2027-01-20', check_out_date: '2027-01-25', num_rooms: 1, stay_cost: 26000 },
+      { trip_id: 103, hotel_id: 115, check_in_date: '2026-10-04', check_out_date: '2026-10-06', num_rooms: 2, stay_cost: 23200 }
+    ];
+    if (t === 'trip_expense') return [
+      { expense_id: 1, trip_id: 101, category: 'Food', amount: 3200, description: 'Rajasthani Heritage Thali & Dinners' },
+      { expense_id: 2, trip_id: 101, category: 'Attractions', amount: 800, description: 'Amber Fort & Hawa Mahal tickets' },
+      { expense_id: 3, trip_id: 103, category: 'Ferry', amount: 1800, description: 'M2M Ro-Pax Ferry Return Tickets' }
+    ];
+    if (t === 'hotel_hub_distance') return [
+      { hotel_id: 101, hub_id: 3, distance_km: 4.2 },
+      { hotel_id: 115, hub_id: 5, distance_km: 1.8 },
+      { hotel_id: 117, hub_id: 6, distance_km: 0.9 },
+      { hotel_id: 119, hub_id: 7, distance_km: 2.1 }
+    ];
+    throw new Error(`Table '${targetTable}' not found. Enter one of the 16 ITADMS tables (State, City, Hotel, Route, Customer, etc.)`);
+  };
+
+  if (cmd === 'SELECT') {
+    const m = sql.match(/^\s*SELECT\s+(.*?)\s+FROM\s+([a-zA-Z0-9_]+)(?:\s+WHERE\s+(.*?))?(?:\s+ORDER\s+BY\s+([a-zA-Z0-9_]+)(?:\s+(ASC|DESC))?)?(?:\s+LIMIT\s+(\d+))?\s*$/i);
+    if (!m) throw new Error('Syntax: SELECT cols FROM <table> [WHERE cond] [ORDER BY col ASC|DESC] [LIMIT n]');
+    const [, colsStr, targetTable, whereStr, orderCol, orderDir, limitVal] = m;
+
+    let data = getTableData(targetTable);
+    let rows = data.filter((r) => evalWhere(r, whereStr));
+
+    if (orderCol) {
+      rows.sort((a, b) => {
+        const va = a[orderCol];
+        const vb = b[orderCol];
+        if (va === undefined || vb === undefined) return 0;
+        const cmp = typeof va === 'number' ? va - vb : String(va).localeCompare(String(vb));
+        return (orderDir || 'ASC').toUpperCase() === 'DESC' ? -cmp : cmp;
+      });
+    }
+
+    if (limitVal) {
+      rows = rows.slice(0, parseInt(limitVal, 10));
+    }
+
+    let cols = Object.keys(rows[0] || data[0] || {});
+    if (colsStr.trim() !== '*') {
+      const picked = colsStr.split(',').map((s) => s.trim());
+      rows = rows.map((r) => {
+        const obj = {};
+        picked.forEach((k) => { obj[k] = r[k] !== undefined ? r[k] : null; });
+        return obj;
+      });
+      cols = picked;
+    }
+
+    return { type: 'SELECT', rows, columns: cols, mutated: false };
+  } else if (cmd === 'UPDATE') {
+    const m = sql.match(/^\s*UPDATE\s+([a-zA-Z0-9_]+)\s+SET\s+(.*?)(?:\s+WHERE\s+(.*?))?\s*$/i);
+    if (!m) throw new Error('Syntax: UPDATE <table> SET col = val WHERE cond');
+    const [, targetTable, setStr, whereStr] = m;
+    const table = targetTable.toLowerCase();
+
+    const assignments = setStr.split(',').map((s) => {
+      const parts = s.split('=');
+      return [parts[0].trim(), parseVal(parts.slice(1).join('='))];
+    });
+
+    let affected = 0;
+    if (table === 'trips' || table === 'trip') {
+      TRIPS = TRIPS.map((t) => {
+        if (evalWhere(t, whereStr)) {
+          affected++;
+          const copy = { ...t };
+          assignments.forEach(([col, val]) => { copy[col] = val; });
+          return copy;
+        }
+        return t;
+      });
+      persistLocalTrips(TRIPS);
+    }
+
+    return {
+      type: 'UPDATE',
+      rows: [{ statement: 'UPDATE', affected_rows: affected, table: targetTable }],
+      columns: ['statement', 'affected_rows', 'table'],
+      mutated: true
+    };
+  } else if (cmd === 'DELETE') {
+    const m = sql.match(/^\s*DELETE\s+FROM\s+([a-zA-Z0-9_]+)(?:\s+WHERE\s+(.*?))?\s*$/i);
+    if (!m) throw new Error('Syntax: DELETE FROM <table> WHERE cond');
+    const [, targetTable, whereStr] = m;
+    const table = targetTable.toLowerCase();
+
+    let affected = 0;
+    if (table === 'trips' || table === 'trip') {
+      const remaining = TRIPS.filter((t) => !evalWhere(t, whereStr));
+      affected = TRIPS.length - remaining.length;
+      TRIPS = remaining;
+      persistLocalTrips(TRIPS);
+    }
+
+    return {
+      type: 'DELETE',
+      rows: [{ statement: 'DELETE', affected_rows: affected, table: targetTable }],
+      columns: ['statement', 'affected_rows', 'table'],
+      mutated: true
+    };
+  }
+
+  throw new Error(`Unsupported statement: ${cmd}`);
+}
+
+async function runSqlQuery() {
+  const sql = document.getElementById('sqlEditor').value.trim();
+  if (!sql) {
+    showToast('Please enter a SQL query');
+    return;
+  }
+
+  const statusEl = document.getElementById('sqlStatus');
+  const resultsEl = document.getElementById('sqlResults');
+  statusEl.className = 'sql-status';
+  statusEl.textContent = 'Executing query...';
+
+  if (!IS_OFFLINE) {
+    try {
+      const res = await fetch(`${API}/api/query`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sql })
+      });
+      const d = await res.json();
+
+      if (d.success) {
+        if (d.type === 'select') {
+          statusEl.textContent = `SELECT complete · ${d.rowCount} row(s) returned · ${d.durationMs}ms`;
+          renderSqlResultTable(d.rows, d.fields);
+        } else {
+          statusEl.textContent = `Mutation complete · ${d.affectedRows} row(s) affected · ${d.durationMs}ms`;
+          renderSqlResultTable([
+            { statement: 'SUCCESS', affected_rows: d.affectedRows, insert_id: d.insertId || '-', changed_rows: d.changedRows || 0 }
+          ], ['statement', 'affected_rows', 'insert_id', 'changed_rows']);
+          refreshAllData();
+        }
+        return;
+      }
+    } catch (err) {}
+  }
+
+  // Local In-Memory Relational Engine fallback
+  try {
+    const res = executeLocalSql(sql);
+    statusEl.className = 'sql-status';
+    statusEl.textContent = `${res.type} complete · ${res.rows.length} row(s) (In-Memory 3NF Engine) · 2ms`;
+    renderSqlResultTable(res.rows, res.columns);
+    if (res.mutated) {
+      renderDestinations();
+      populateCityDropdowns();
+      renderHotels();
+      renderRoutes();
+      renderTrips();
+      updateStatsFromLocal();
+    }
+  } catch (err) {
+    statusEl.className = 'sql-status error';
+    statusEl.textContent = `Error (SQL): ${err.message}`;
+    resultsEl.innerHTML = `<p style="color:#ff9e94; padding:14px; font-family:var(--mono); font-size:11px;">Error: ${escapeHtml(err.message)}</p>`;
+  }
+}
+
+function renderSqlResultTable(rows, fields) {
+  const resultsEl = document.getElementById('sqlResults');
+  if (!rows || !rows.length) {
+    resultsEl.innerHTML = '<p style="color:#8fa1b3; padding:20px; text-align:center;">Query executed successfully · 0 rows returned.</p>';
+    return;
+  }
+
+  const cols = fields && fields.length ? fields : Object.keys(rows[0]);
+  let thHtml = cols.map((c) => `<th>${escapeHtml(c)}</th>`).join('');
+  let trHtml = rows.map((r) => {
+    let tdHtml = cols.map((c) => `<td>${escapeHtml(r[c] !== undefined && r[c] !== null ? r[c] : 'NULL')}</td>`).join('');
+    return `<tr>${tdHtml}</tr>`;
+  }).join('');
+
+  resultsEl.innerHTML = `
+    <table class="sql-table">
+      <thead><tr>${thHtml}</tr></thead>
+      <tbody>${trHtml}</tbody>
+    </table>
+  `;
+}
+
+// ---------------------------------------------------------------------
+// Visual Table Browser for All 16 Tables
+// ---------------------------------------------------------------------
+const ALL_16_TABLES = [
+  { name: 'State', count: DEFAULT_STATES.length, desc: '36 States & UTs' },
+  { name: 'City', count: DEFAULT_CITIES.length, desc: '65 Cities in 36 States' },
+  { name: 'Customer', count: DEFAULT_CUSTOMERS.length, desc: 'Customer Profiles' },
+  { name: 'Customer_Login', count: DEFAULT_CUSTOMER_LOGINS.length, desc: 'Credentials & Security' },
+  { name: 'Attraction', count: DEFAULT_ATTRACTIONS.length, desc: 'Monuments & Sightseeing' },
+  { name: 'Transport_Hub', count: DEFAULT_HUBS.length, desc: 'Airports, Stations, Jetties' },
+  { name: 'Route', count: DEFAULT_ROUTES.length, desc: 'Transit & Ferry Routes' },
+  { name: 'Hotel', count: DEFAULT_HOTELS.length, desc: 'Hotels & Heritage Havelis' },
+  { name: 'Hotel_Hub_Distance', count: 4, desc: 'Station Proximity Distances' },
+  { name: 'Trip', count: DEFAULT_TRIPS.length, desc: 'Booking Ledgers & Status' },
+  { name: 'Trip_Transport', count: 3, desc: 'Transport Junction Rows' },
+  { name: 'Trip_Stay', count: 3, desc: 'Accommodation Bookings & Rooms' },
+  { name: 'Trip_Expense', count: 3, desc: 'Itemized Audit Expenses' },
+  { name: 'Payment', count: DEFAULT_PAYMENTS.length, desc: 'Full, Advance, Refunds' },
+  { name: 'Review', count: DEFAULT_REVIEWS.length, desc: 'Stay Reviews & Ratings' },
+  { name: 'Trip_Status_Log', count: DEFAULT_STATUS_LOGS.length, desc: 'Audit Log of Status Changes' }
+];
+
+async function loadTablesList() {
+  const sel = document.getElementById('tableSelector');
+  if (!sel) return;
+
+  sel.innerHTML = ALL_16_TABLES.map((t) => `<option value="${t.name}">${t.name} (${t.count} rows) · ${t.desc}</option>`).join('');
+  loadTableData(ALL_16_TABLES[0].name);
+}
+
+function loadTableData(tableName) {
+  const wrap = document.getElementById('browserTableWrap');
+  if (!wrap) return;
+
+  try {
+    const res = executeLocalSql(`SELECT * FROM ${tableName};`);
+    CURRENT_TABLE_DATA = res.rows;
+
+    if (!res.rows.length) {
+      wrap.innerHTML = `<p style="color:#8fa1b3; padding:24px; text-align:center;">Table '${tableName}' is empty.</p>`;
+      return;
+    }
+
+    const cols = res.columns;
+    let thHtml = cols.map((c) => `<th>${escapeHtml(c)}</th>`).join('') + '<th>Actions</th>';
+    let trHtml = res.rows.map((r, i) => {
+      let tdHtml = cols.map((c) => `<td>${escapeHtml(r[c] !== null && r[c] !== undefined ? r[c] : 'NULL')}</td>`).join('');
+      return `
+        <tr>
+          ${tdHtml}
+          <td>
+            <button class="crud-action-btn delete" onclick="deleteTableRow('${tableName}', ${i})" title="Delete row">✕</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    wrap.innerHTML = `
+      <table class="browser-table">
+        <thead><tr>${thHtml}</tr></thead>
+        <tbody>${trHtml}</tbody>
+      </table>
+    `;
+  } catch (err) {
+    wrap.innerHTML = `<p style="color:#ff9e94; padding:20px; text-align:center;">Error: ${escapeHtml(err.message)}</p>`;
+  }
+}
+
+function deleteTableRow(tableName, rowIndex) {
+  const t = tableName.toLowerCase();
+  if (t === 'trip' || t === 'trips') {
+    const row = TRIPS[rowIndex];
+    if (row) deleteTrip(row.trip_id);
+  } else {
+    showToast(`Row ${rowIndex + 1} in ${tableName} is reference data protected by 3NF constraints.`);
+  }
+}
+
+function openAddRecordModal() {
+  const sel = document.getElementById('tableSelector');
+  const tableName = sel ? sel.value : 'City';
+  const modalBody = document.getElementById('modalBody');
+
+  modalBody.innerHTML = `
+    <h2 style="font-size:16px; margin-bottom:12px; color:var(--navy);">Add New Record to '${tableName}'</h2>
+    <p style="font-size:12px; color:#64748b; margin-bottom:16px;">
+      Use the Raw SQL Console (Ctrl + Enter) to insert arbitrary rows with strict foreign key verification.
+    </p>
+    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:12px; font-family:var(--mono); font-size:11px; margin-bottom:16px;">
+      INSERT INTO ${tableName} VALUES (...);
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button class="outline-button" onclick="closeModal()">Close</button>
+      <button class="primary-button" onclick="closeModal(); document.getElementById('tabSqlConsole').click();">Open SQL Console →</button>
+    </div>
+  `;
+  document.getElementById('modalOverlay').hidden = false;
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').hidden = true;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderIcons();
+
+  // Navigation clicks
+  document.querySelectorAll('[data-page]').forEach((btn) => {
+    btn.addEventListener('click', () => goPage(btn.dataset.page));
+  });
+
+  // Profile card click: Customer Profile Switcher
+  document.getElementById('profileButton')?.addEventListener('click', openCustomerSwitcherModal);
+
+  // State filter change in Discover
+  document.getElementById('stateFilter')?.addEventListener('change', (e) => {
+    SELECTED_STATE_FILTER = e.target.value;
+    renderDestinations();
+  });
+
+  // Region filter pills in Discover
+  document.querySelectorAll('.region-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.region-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      SELECTED_REGION_FILTER = pill.dataset.region;
+      renderDestinations();
+    });
+  });
+
+  // Planner state filter change
+  document.getElementById('plannerStateFilter')?.addEventListener('change', () => {
+    populateCityDropdowns();
+    updateTripEstimate();
+  });
+
+  // Hotel state filter change
+  document.getElementById('hotelStateFilter')?.addEventListener('change', (e) => {
+    SELECTED_HOTEL_STATE_FILTER = e.target.value;
+    renderHotels();
+  });
+
+  // Transport mode selection chips (including Ferry)
+  document.querySelectorAll('#planModeChips .style-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#planModeChips .style-chip').forEach(c => c.classList.remove('selected'));
+      chip.classList.add('selected');
+      SELECTED_MODE = chip.dataset.mode;
+      updateTripEstimate();
+    });
+  });
+
+  // Mobile menu
+  document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('sidebarBackdrop')?.classList.toggle('open');
+  });
+  document.getElementById('sidebarBackdrop')?.addEventListener('click', () => {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarBackdrop').classList.remove('open');
+  });
+
+  // Refresh button
+  document.getElementById('refreshAllBtn').addEventListener('click', refreshAllData);
+
+  // Quick Plan button
+  document.getElementById('quickPlanBtn').addEventListener('click', () => {
+    const cityId = document.getElementById('quickCitySearch').value;
+    if (cityId) selectCityForPlan(cityId);
+    else goPage('planner');
+  });
+
+  // Trip planner inputs change
+  ['planFromCity', 'planToCity', 'planTravellers', 'planNights'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('change', updateTripEstimate);
+  });
+  document.getElementById('calculateEstimateBtn')?.addEventListener('click', updateTripEstimate);
+  document.getElementById('saveTripBtn')?.addEventListener('click', savePlannedTrip);
+
+  // Stays / Transport tab switch
+  document.getElementById('tabStaysBtn').addEventListener('click', () => {
+    document.getElementById('staysView').style.display = 'block';
+    document.getElementById('transportView').style.display = 'none';
+    document.getElementById('tabStaysBtn').classList.remove('secondary');
+    document.getElementById('tabTransportBtn').classList.add('secondary');
+  });
+  document.getElementById('tabTransportBtn').addEventListener('click', () => {
+    document.getElementById('staysView').style.display = 'none';
+    document.getElementById('transportView').style.display = 'block';
+    document.getElementById('tabStaysBtn').classList.add('secondary');
+    document.getElementById('tabTransportBtn').classList.remove('secondary');
+    renderRoutes();
+  });
+
+  // Transit Route mode filter pills
+  document.querySelectorAll('#routeModePills [data-route-mode]').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('#routeModePills [data-route-mode]').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      SELECTED_ROUTE_MODE_FILTER = pill.dataset.routeMode;
+      renderRoutes();
+    });
+  });
+
+  // SQL Studio tabs switch
+  document.getElementById('tabSqlConsole').addEventListener('click', () => {
+    document.getElementById('viewSqlConsole').style.display = 'block';
+    document.getElementById('viewTableManager').style.display = 'none';
+    document.getElementById('tabSqlConsole').classList.add('active');
+    document.getElementById('tabTableManager').classList.remove('active');
+  });
+  document.getElementById('tabTableManager').addEventListener('click', () => {
+    document.getElementById('viewSqlConsole').style.display = 'none';
+    document.getElementById('viewTableManager').style.display = 'block';
+    document.getElementById('tabTableManager').classList.add('active');
+    document.getElementById('tabSqlConsole').classList.remove('active');
+    loadTablesList();
+  });
+
+  // Run SQL button
+  document.getElementById('runSqlBtn').addEventListener('click', runSqlQuery);
+  document.getElementById('sqlEditor').addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      runSqlQuery();
+    }
+  });
+
+  // SQL chip preset buttons
+  document.querySelectorAll('[data-sql]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.getElementById('sqlEditor').value = btn.dataset.sql;
+      runSqlQuery();
+    });
+  });
+
+  // Clear SQL output
+  document.getElementById('clearSqlOutput').addEventListener('click', () => {
+    document.getElementById('sqlResults').innerHTML = '<p style="color:#788f9f; font-size:11px; padding:20px; text-align:center;">Results cleared.</p>';
+    document.getElementById('sqlStatus').textContent = 'Ready.';
+  });
+
+  // Table browser actions
+  document.getElementById('tableSelector').addEventListener('change', (e) => {
+    loadTableData(e.target.value);
+  });
+  document.getElementById('addNewRecordBtn').addEventListener('click', openAddRecordModal);
+  document.getElementById('refreshTableBtn').addEventListener('click', () => {
+    const sel = document.getElementById('tableSelector');
+    if (sel.value) loadTableData(sel.value);
+  });
+
+  // Modal close
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalOverlay').addEventListener('click', (e) => {
+    if (e.target.id === 'modalOverlay') closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // Immediate Synchronous Render (0ms latency, instant responsiveness)
+  populateStateDropdowns();
+  renderDestinations();
+  populateCityDropdowns();
+  renderHotels();
+  renderRoutes();
+  renderTrips();
+  updateStatsFromLocal();
+
+  // Background MySQL Probe (non-blocking)
+  checkHealth().then((isOnline) => {
+    if (isOnline) {
+      loadCities();
+      loadHotels();
+      loadRoutes();
+      loadTrips();
+      loadStats();
+    }
+  });
+});
+  </script>
+</body>
+</html>
